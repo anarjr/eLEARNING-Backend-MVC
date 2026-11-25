@@ -1,0 +1,4 @@
+@model eLearningAppMVC.Models.FooterLink
+@{ ViewData["Title"] = "Delete Footer Link"; }
+<h2 class="mb-4">Delete Footer Link</h2>
+<div class="card card-body shadow-sm"><p>Are you sure you want to delete <strong>@Model.Title</strong> (@Model.Group)?</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post"><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></form></div>

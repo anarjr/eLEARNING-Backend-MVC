@@ -1,0 +1,4 @@
+@model eLearningAppMVC.Models.SectionHeading
+@{ ViewData["Title"] = "Delete Section Heading"; }
+<h2 class="mb-4">Delete Section Heading</h2>
+<div class="card card-body shadow-sm"><p>Are you sure you want to delete the <strong>@Model.Section</strong> heading?</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post"><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></form></div>

@@ -1,12 +1,211 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\viewmodels\\admin\\testimonials\\edittestimonialviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\viewmodels\\admin\\testimonials\\edittestimonialviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\viewmodels\\admin\\testimonials\\createtestimonialviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\viewmodels\\admin\\testimonials\\createtestimonialviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\testimonialservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\testimonialservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\itestimonialservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\itestimonialservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\controllers\\testimonialscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\controllers\\testimonialscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\testimonials\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\testimonials\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\testimonials\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\testimonials\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\testimonials\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\testimonials\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\testimonials\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\testimonials\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\testimonials\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\testimonials\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 1027,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TestimonialsController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\TestimonialsController.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Controllers\\TestimonialsController.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\TestimonialsController.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Controllers\\TestimonialsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:32.568Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ITestimonialService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ITestimonialService.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\ITestimonialService.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ITestimonialService.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Services\\ITestimonialService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:23.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TestimonialService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\TestimonialService.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\TestimonialService.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\TestimonialService.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Services\\TestimonialService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:23.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CreateTestimonialViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\CreateTestimonialViewModel.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\CreateTestimonialViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\CreateTestimonialViewModel.cs",
+              "RelativeToolTip": "eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\CreateTestimonialViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:23.352Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EditTestimonialViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\EditTestimonialViewModel.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\EditTestimonialViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\EditTestimonialViewModel.cs",
+              "RelativeToolTip": "eLearningAppMVC\\ViewModels\\Admin\\Testimonials\\EditTestimonialViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:23.241Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:35:07.712Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Details.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Details.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Details.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:35:48.041Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Edit.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Edit.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:35:47.985Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Delete.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Delete.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:35:47.914Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Create.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Create.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:35:47.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Index.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Index.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Testimonials\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:35:47.743Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

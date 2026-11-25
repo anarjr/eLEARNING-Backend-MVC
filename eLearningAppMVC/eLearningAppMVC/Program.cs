@@ -26,6 +26,10 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IInstructorService, InstructorService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<ITestimonialService, TestimonialService>();
+builder.Services.AddScoped<ISiteSettingService, SiteSettingService>();
+builder.Services.AddScoped<IFooterLinkService, FooterLinkService>();
+builder.Services.AddScoped<IGalleryImageService, GalleryImageService>();
+builder.Services.AddScoped<ISectionHeadingService, SectionHeadingService>();
 
 var app = builder.Build();
 

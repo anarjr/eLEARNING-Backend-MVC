@@ -1,0 +1,5 @@
+@model eLearningAppMVC.Models.FooterLink
+@{ ViewData["Title"] = "Footer Link Details"; }
+<h2 class="mb-4">Footer Link Details</h2>
+<dl class="row card card-body"><dt class="col-sm-3">Title</dt><dd class="col-sm-9">@Model.Title</dd><dt class="col-sm-3">URL</dt><dd class="col-sm-9">@Model.Url</dd><dt class="col-sm-3">Group</dt><dd class="col-sm-9">@Model.Group</dd><dt class="col-sm-3">Order</dt><dd class="col-sm-9">@Model.Order</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a> <a asp-action="Index" class="btn btn-outline-secondary">Back</a>

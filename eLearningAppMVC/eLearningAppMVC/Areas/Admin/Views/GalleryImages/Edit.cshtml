@@ -1,0 +1,10 @@
+@model eLearningAppMVC.ViewModels.Admin.GalleryImages.EditGalleryImageViewModel
+@{ ViewData["Title"] = "Edit Gallery Image"; }
+<h2 class="mb-4">Edit Gallery Image</h2>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="card card-body shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div><input asp-for="Id" type="hidden" /><input asp-for="CurrentImageUrl" type="hidden" />
+    <div class="mb-3"><label class="form-label">Current image</label><div><img src="@Url.Content($"~/{Model.CurrentImageUrl}")" alt="Current gallery image" style="max-width:240px;max-height:160px;object-fit:cover" /></div></div>
+    <div class="mb-3"><label asp-for="Image" class="form-label">Replace image (optional)</label><input asp-for="Image" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" /><span asp-validation-for="Image" class="text-danger"></span><div class="form-text">JPG, PNG, or WebP; maximum 2 MB.</div></div>
+    <div class="mb-3"><label asp-for="Order" class="form-label"></label><input asp-for="Order" class="form-control" /><span asp-validation-for="Order" class="text-danger"></span></div>
+    <div><button type="submit" class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>

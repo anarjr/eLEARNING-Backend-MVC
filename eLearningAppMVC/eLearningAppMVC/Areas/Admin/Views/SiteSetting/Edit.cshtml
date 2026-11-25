@@ -1,0 +1,20 @@
+@model eLearningAppMVC.ViewModels.Admin.SiteSettingEditViewModel
+@{ ViewData["Title"] = "Site Settings"; }
+<h2 class="mb-4">Site Settings</h2>
+<form asp-action="Edit" method="post" class="card card-body shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="SiteName" class="form-label"></label><input asp-for="SiteName" class="form-control" /><span asp-validation-for="SiteName" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /><span asp-validation-for="Address" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="TwitterUrl" class="form-label"></label><input asp-for="TwitterUrl" class="form-control" /><span asp-validation-for="TwitterUrl" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="FacebookUrl" class="form-label"></label><input asp-for="FacebookUrl" class="form-control" /><span asp-validation-for="FacebookUrl" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="YouTubeUrl" class="form-label"></label><input asp-for="YouTubeUrl" class="form-control" /><span asp-validation-for="YouTubeUrl" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="LinkedInUrl" class="form-label"></label><input asp-for="LinkedInUrl" class="form-control" /><span asp-validation-for="LinkedInUrl" class="text-danger"></span></div>
+        <div class="col-12 mb-3"><label asp-for="NewsletterText" class="form-label"></label><textarea asp-for="NewsletterText" class="form-control" rows="3"></textarea><span asp-validation-for="NewsletterText" class="text-danger"></span></div>
+        <div class="col-12 mb-3"><label asp-for="CopyrightText" class="form-label"></label><input asp-for="CopyrightText" class="form-control" /><span asp-validation-for="CopyrightText" class="text-danger"></span></div>
+    </div>
+    <button type="submit" class="btn btn-primary align-self-start">Save Settings</button>
+</form>

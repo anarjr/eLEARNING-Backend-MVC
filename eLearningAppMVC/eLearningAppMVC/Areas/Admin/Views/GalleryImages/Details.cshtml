@@ -1,0 +1,5 @@
+@model eLearningAppMVC.Models.GalleryImage
+@{ ViewData["Title"] = "Gallery Image Details"; }
+<h2 class="mb-4">Gallery Image Details</h2>
+<div class="card card-body shadow-sm mb-3"><img src="@Url.Content($"~/{Model.ImageUrl}")" alt="Gallery image @Model.Id" style="max-width:360px;max-height:240px;object-fit:cover" /><dl class="row mt-3 mb-0"><dt class="col-sm-3">Image path</dt><dd class="col-sm-9">@Model.ImageUrl</dd><dt class="col-sm-3">Order</dt><dd class="col-sm-9">@Model.Order</dd></dl></div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a> <a asp-action="Index" class="btn btn-outline-secondary">Back</a>

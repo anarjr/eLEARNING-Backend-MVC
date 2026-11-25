@@ -1,0 +1,4 @@
+@model eLearningAppMVC.ViewModels.Admin.SectionHeadings.SectionHeadingFormViewModel
+@{ ViewData["Title"] = "Edit Section Heading"; }
+<h2 class="mb-4">Edit Section Heading</h2>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body shadow-sm"><partial name="_Form" model="Model" /><div><button type="submit" class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div></form>
