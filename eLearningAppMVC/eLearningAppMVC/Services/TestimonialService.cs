@@ -1,0 +1,153 @@
+using eLearningAppMVC.Data;
+using eLearningAppMVC.Helpers;
+using eLearningAppMVC.Helpers.Extensions;
+using eLearningAppMVC.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+
+namespace eLearningAppMVC.Services;
+
+/// <summary>Implements testimonial persistence and uploaded image lifecycle operations.</summary>
+public sealed class TestimonialService : ITestimonialService
+{
+    private readonly AppDbContext _dbContext;
+    private readonly IImageUploadService _imageUploadService;
+
+    /// <summary>Initializes the testimonial service.</summary>
+    /// <param name="dbContext">The application database context.</param>
+    /// <param name="imageUploadService">The image upload service.</param>
+    public TestimonialService(AppDbContext dbContext, IImageUploadService imageUploadService)
+    {
+        _dbContext = dbContext;
+        _imageUploadService = imageUploadService;
+    }
+
+    /// <summary>Gets one page of testimonials.</summary>
+    /// <param name="pageNumber">The one-based page number.</param>
+    /// <param name="pageSize">The maximum number of items on the page.</param>
+    /// <param name="cancellationToken">A token that can cancel the database query.</param>
+    /// <returns>The requested testimonial page.</returns>
+    public Task<PagedResult<Testimonial>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Testimonials.AsNoTracking()
+            .OrderBy(testimonial => testimonial.ClientName)
+            .ThenBy(testimonial => testimonial.Id)
+            .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
+    }
+
+    /// <summary>Gets a testimonial by identifier.</summary>
+    /// <param name="id">The testimonial identifier.</param>
+    /// <param name="cancellationToken">A token that can cancel the database query.</param>
+    /// <returns>The testimonial, or null if it does not exist.</returns>
+    public Task<Testimonial?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Testimonials.AsNoTracking()
+            .SingleOrDefaultAsync(testimonial => testimonial.Id == id, cancellationToken);
+    }
+
+    /// <summary>Creates a testimonial and stores its required image.</summary>
+    /// <param name="testimonial">The testimonial data.</param>
+    /// <param name="image">The required testimonial image.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    public async Task CreateAsync(Testimonial testimonial, IFormFile image, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(testimonial);
+        ArgumentNullException.ThrowIfNull(image);
+
+        var imageUrl = await _imageUploadService.SaveAsync(image, cancellationToken);
+        var saved = false;
+        try
+        {
+            testimonial.ImageUrl = imageUrl;
+            _dbContext.Testimonials.Add(testimonial);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+            saved = true;
+        }
+        finally
+        {
+            if (!saved)
+            {
+                await _imageUploadService.DeleteAsync(imageUrl, CancellationToken.None);
+            }
+        }
+    }
+
+    /// <summary>Updates a testimonial and optionally replaces its image.</summary>
+    /// <param name="testimonial">The updated testimonial data.</param>
+    /// <param name="image">An optional replacement image.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>Whether the testimonial was found and updated.</returns>
+    public async Task<bool> UpdateAsync(Testimonial testimonial, IFormFile? image, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(testimonial);
+
+        var existing = await _dbContext.Testimonials
+            .SingleOrDefaultAsync(item => item.Id == testimonial.Id, cancellationToken);
+        if (existing is null)
+        {
+            return false;
+        }
+
+        var previousImageUrl = existing.ImageUrl;
+        var replacementImageUrl = image is null ? null : await _imageUploadService.SaveAsync(image, cancellationToken);
+
+        existing.ClientName = testimonial.ClientName;
+        existing.Profession = testimonial.Profession;
+        existing.Message = testimonial.Message;
+        if (replacementImageUrl is not null)
+        {
+            existing.ImageUrl = replacementImageUrl;
+        }
+
+        var saved = false;
+        try
+        {
+            await _dbContext.SaveChangesAsync(cancellationToken);
+            saved = true;
+        }
+        finally
+        {
+            if (!saved && replacementImageUrl is not null)
+            {
+                await _imageUploadService.DeleteAsync(replacementImageUrl, CancellationToken.None);
+            }
+        }
+
+        if (replacementImageUrl is not null && IsUploadedImage(previousImageUrl))
+        {
+            await _imageUploadService.DeleteAsync(previousImageUrl, cancellationToken);
+        }
+
+        return true;
+    }
+
+    /// <summary>Deletes a testimonial and its uploaded image.</summary>
+    /// <param name="id">The testimonial identifier.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>Whether the testimonial was found and deleted.</returns>
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var testimonial = await _dbContext.Testimonials
+            .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (testimonial is null)
+        {
+            return false;
+        }
+
+        var imageUrl = testimonial.ImageUrl;
+        _dbContext.Testimonials.Remove(testimonial);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        if (IsUploadedImage(imageUrl))
+        {
+            await _imageUploadService.DeleteAsync(imageUrl, cancellationToken);
+        }
+
+        return true;
+    }
+
+    private static bool IsUploadedImage(string imageUrl)
+    {
+        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+    }
+}

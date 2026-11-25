@@ -25,6 +25,7 @@ builder.Services.AddScoped<IAboutSectionService, AboutSectionService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IInstructorService, InstructorService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddScoped<ITestimonialService, TestimonialService>();
 
 var app = builder.Build();
 
