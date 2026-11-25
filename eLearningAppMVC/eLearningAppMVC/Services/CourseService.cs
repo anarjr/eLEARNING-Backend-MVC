@@ -37,6 +37,34 @@ public sealed class CourseService : ICourseService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
+    /// <summary>Gets one page from the public course catalog with optional category and title filters.</summary>
+    /// <param name="pageNumber">The one-based page number.</param>
+    /// <param name="pageSize">The maximum number of items on the page.</param>
+    /// <param name="categoryId">An optional category filter.</param>
+    /// <param name="searchTerm">An optional course title search term.</param>
+    /// <param name="cancellationToken">A token that can cancel the database query.</param>
+    /// <returns>The filtered course page.</returns>
+    public Task<PagedResult<Course>> GetCatalogPageAsync(int pageNumber, int pageSize, int? categoryId, string? searchTerm, CancellationToken cancellationToken = default)
+    {
+        var query = _dbContext.Courses.AsNoTracking()
+            .Include(course => course.Category)
+            .Include(course => course.Instructor)
+            .AsQueryable();
+
+        if (categoryId.HasValue)
+        {
+            query = query.Where(course => course.CategoryId == categoryId.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            query = query.Where(course => course.Title.Contains(searchTerm));
+        }
+
+        return query.OrderBy(course => course.Title).ThenBy(course => course.Id)
+            .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
+    }
+
     /// <summary>Gets a course with its category and instructor.</summary>
     /// <param name="id">The course identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the database query.</param>

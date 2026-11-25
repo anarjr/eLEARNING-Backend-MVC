@@ -14,6 +14,15 @@ public interface ICourseService
     /// <returns>The requested course page.</returns>
     Task<PagedResult<Course>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default);
 
+    /// <summary>Gets one page from the public course catalog with optional category and title filters.</summary>
+    /// <param name="pageNumber">The one-based page number.</param>
+    /// <param name="pageSize">The maximum number of items on the page.</param>
+    /// <param name="categoryId">An optional category filter.</param>
+    /// <param name="searchTerm">An optional course title search term.</param>
+    /// <param name="cancellationToken">A token that can cancel the database query.</param>
+    /// <returns>The filtered course page.</returns>
+    Task<PagedResult<Course>> GetCatalogPageAsync(int pageNumber, int pageSize, int? categoryId, string? searchTerm, CancellationToken cancellationToken = default);
+
     /// <summary>Gets a course with its category and instructor.</summary>
     /// <param name="id">The course identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the database query.</param>

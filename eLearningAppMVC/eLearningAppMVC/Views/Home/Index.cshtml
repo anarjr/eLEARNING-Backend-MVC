@@ -63,7 +63,7 @@
         <div class="row g-3">
             @foreach (var category in Model.Categories)
             {
-                <div class="col-lg-3 col-md-6"><a class="position-relative d-block overflow-hidden" asp-controller="Home" asp-action="Index" asp-fragment="courses"><img class="img-fluid" src="@Url.Content($"~/{category.ImageUrl}")" alt="@category.Name"><div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3 m-2"><h5 class="m-0">@category.Name</h5><small class="text-primary">@category.CourseCount courses</small></div></a></div>
+                <div class="col-lg-3 col-md-6"><a class="position-relative d-block overflow-hidden" asp-controller="Courses" asp-action="Index" asp-route-categoryId="@category.Id"><img class="img-fluid" src="@Url.Content($"~/{category.ImageUrl}")" alt="@category.Name"><div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3 m-2"><h5 class="m-0">@category.Name</h5><small class="text-primary">@category.CourseCount courses</small></div></a></div>
             }
         </div>
     </div></div>
