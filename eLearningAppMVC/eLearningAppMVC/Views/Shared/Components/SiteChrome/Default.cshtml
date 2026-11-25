@@ -1,0 +1,80 @@
+@model eLearningAppMVC.ViewModels.Shared.SiteChromeViewModel
+@using eLearningAppMVC.Helpers.Enums
+@{
+    var settings = Model.Settings;
+    var siteName = settings?.SiteName ?? "eLEARNING";
+    var requestUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+<div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Quick Links</h4>
+                @foreach (var link in Model.QuickLinks)
+                {
+                    if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(link.Url))
+                    {
+                        <a class="btn btn-link" href="@link.Url">@link.Title</a>
+                    }
+                    else
+                    {
+                        <span class="btn btn-link">@link.Title</span>
+                    }
+                }
+            </div>
+            <div class="col-lg-3 col-md-6" id="contact">
+                <h4 class="text-white mb-3">Contact</h4>
+                @if (settings is not null)
+                {
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>@settings.Address</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>@settings.Phone</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>@settings.Email</p>
+                    <div class="d-flex pt-2">
+                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.TwitterUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.TwitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.FacebookUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.FacebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.YouTubeUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.YouTubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.LinkedInUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.LinkedInUrl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a> }
+                    </div>
+                }
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Gallery</h4>
+                <div class="row g-2 pt-2">
+                    @foreach (var image in Model.GalleryImages)
+                    {
+                        <div class="col-4"><img class="img-fluid bg-light p-1" src="@Url.Content($"~/{image.ImageUrl}")" alt="Gallery image" /></div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" id="newsletter">
+                <h4 class="text-white mb-3">Newsletter</h4>
+                <p>@(settings?.NewsletterText ?? "Subscribe to receive our latest updates.")</p>
+                @if (TempData["NewsletterMessage"] is string message)
+                {
+                    <p class="text-info" role="status">@message</p>
+                }
+                <form asp-area="" asp-controller="Newsletter" asp-action="Subscribe" method="post" class="position-relative mx-auto" style="max-width:400px">
+                    <input type="hidden" name="returnUrl" value="@requestUrl" />
+                    <label class="visually-hidden" for="newsletterEmail">Your email</label>
+                    <input id="newsletterEmail" name="Email" type="email" maxlength="254" required class="form-control border-0 w-100 py-3 ps-4 pe-5" placeholder="Your email" />
+                    <button type="submit" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="copyright"><div class="row">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" asp-area="" asp-controller="Home" asp-action="Index">@siteName</a>. @(settings?.CopyrightText ?? "All rights reserved.")
+                <br /><br />Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a><br /><br />Distributed By <a class="border-bottom" href="https://themewagon.com">ThemeWagon</a>
+            </div>
+            <div class="col-md-6 text-center text-md-end"><div class="footer-menu">
+                @foreach (var link in Model.BottomLinks)
+                {
+                    if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(link.Url)) { <a href="@link.Url">@link.Title</a> }
+                    else { <span class="d-inline-block px-2">@link.Title</span> }
+                }
+            </div></div>
+        </div></div>
+    </div>
+</div>

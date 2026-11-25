@@ -45,4 +45,33 @@ public sealed class SubscriberService : ISubscriberService
         await _dbContext.SaveChangesAsync(cancellationToken);
         return true;
     }
+
+    /// <inheritdoc />
+    public async Task<bool> SubscribeAsync(string email, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        email = email.Trim();
+        if (await _dbContext.Subscribers.AnyAsync(item => item.Email == email, cancellationToken))
+        {
+            return false;
+        }
+
+        var subscriber = new Subscriber { Email = email };
+        _dbContext.Subscribers.Add(subscriber);
+        try
+        {
+            await _dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException)
+        {
+            _dbContext.Entry(subscriber).State = EntityState.Detached;
+            if (await _dbContext.Subscribers.AnyAsync(item => item.Email == email, cancellationToken))
+            {
+                return false;
+            }
+
+            throw;
+        }
+    }
 }

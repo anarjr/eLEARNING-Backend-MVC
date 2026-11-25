@@ -1,0 +1,46 @@
+@model eLearningAppMVC.ViewModels.Shared.SiteChromeViewModel
+@{
+    var siteName = Model.Settings?.SiteName ?? "eLEARNING";
+}
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+        <h2 class="m-0 text-primary"><i class="fa fa-book me-3"></i>@siteName</h2>
+    </a>
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-item nav-link">Home</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="about" class="nav-item nav-link">About</a>
+            <a asp-area="" asp-controller="Courses" asp-action="Index" class="nav-item nav-link">Courses</a>
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                <div class="dropdown-menu fade-down m-0">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="instructors" class="dropdown-item">Our Team</a>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="testimonials" class="dropdown-item">Testimonial</a>
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="dropdown-item">Privacy</a>
+                </div>
+            </div>
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="contact" class="nav-item nav-link">Contact</a>
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="d-flex align-items-center gap-2 px-4 px-lg-0">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-primary">Admin</a>
+                }
+                <span class="d-none d-xl-inline text-muted">@User.Identity.Name</span>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    <button type="submit" class="btn btn-primary py-3 px-4">Log Out</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <a asp-area="" asp-controller="Account" asp-action="Register" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Join Now<i class="fa fa-arrow-right ms-3"></i></a>
+            <a asp-area="" asp-controller="Account" asp-action="Login" class="nav-link d-lg-none px-4">Log In</a>
+        }
+    </div>
+</nav>

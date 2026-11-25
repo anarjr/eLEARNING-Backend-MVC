@@ -24,4 +24,10 @@ public interface ISubscriberService
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>Whether the subscriber was found and deleted.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    /// <summary>Adds a newsletter subscriber unless the email is already subscribed.</summary>
+    /// <param name="email">The validated subscriber email address.</param>
+    /// <param name="cancellationToken">A token that can cancel the database operation.</param>
+    /// <returns>True when a new subscription was created; otherwise, false for a duplicate.</returns>
+    Task<bool> SubscribeAsync(string email, CancellationToken cancellationToken = default);
 }
