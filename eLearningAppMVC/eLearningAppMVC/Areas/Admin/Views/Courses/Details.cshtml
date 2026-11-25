@@ -1,0 +1,25 @@
+@model eLearningAppMVC.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="mb-4"><a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Courses</a><h2 class="h3 mt-3">Course Details</h2></div>
+<div class="card shadow-sm border-0"><div class="card-body p-4">
+    <div class="row g-4">
+        <div class="col-lg-5"><img src="@Url.Content($"~/{Model.ImageUrl}")" alt="@Model.Title" class="img-fluid rounded"></div>
+        <div class="col-lg-7">
+            <h3 class="h4">@Model.Title</h3>
+            <p class="text-warning mb-3">@for (var star = 0; star < Model.Rating; star++) { <i class="fas fa-star"></i> } <span class="text-muted">(@Model.ReviewCount reviews)</span></p>
+            <dl class="row">
+                <dt class="col-sm-4">Price</dt><dd class="col-sm-8">@Model.Price.ToString("C")</dd>
+                <dt class="col-sm-4">Duration</dt><dd class="col-sm-8">@Model.DurationHours.ToString("0.##") hours</dd>
+                <dt class="col-sm-4">Students</dt><dd class="col-sm-8">@Model.StudentCount</dd>
+                <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.Category.Name</dd>
+                <dt class="col-sm-4">Instructor</dt><dd class="col-sm-8">@Model.Instructor.FullName</dd>
+                <dt class="col-sm-4">Created</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("yyyy-MM-dd")</dd>
+            </dl>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+        </div>
+    </div>
+</div></div>

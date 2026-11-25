@@ -3,52 +3,52 @@
   "WorkspaceRootPath": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\instructorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\instructorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\icourseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\icourseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\iinstructorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\iinstructorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\viewmodels\\admin\\instructors\\createinstructorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\viewmodels\\admin\\instructors\\createinstructorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\viewmodels\\admin\\courses\\courseformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\viewmodels\\admin\\courses\\courseformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\viewmodels\\admin\\instructors\\editinstructorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\viewmodels\\admin\\instructors\\editinstructorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\controllers\\coursescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\controllers\\coursescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\controllers\\instructorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\controllers\\instructorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\instructors\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\instructors\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\areas\\admin\\views\\courses\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\areas\\admin\\views\\courses\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,162 +58,162 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1027,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Delete.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Delete.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Delete.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Delete.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Delete.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:22.519Z",
+              "DocumentIndex": 0,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:30:11.82Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Details.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Details.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Details.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Index.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Index.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:22.464Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Edit.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Edit.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Edit.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:16.036Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Create.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Create.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:15.986Z",
+              "WhenOpened": "2026-11-25T10:30:00.214Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "_Form.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\_Form.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\_Form.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\_Form.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\_Form.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\_Form.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\_Form.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\_Form.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\_Form.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAIBJwA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:15.939Z",
+              "WhenOpened": "2026-11-25T10:30:00.091Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Index.cshtml",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Index.cshtml",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Instructors\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:26:15.877Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "InstructorsController.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\InstructorsController.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Controllers\\InstructorsController.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\InstructorsController.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Controllers\\InstructorsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAA==",
+              "Title": "CoursesController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\CoursesController.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Controllers\\CoursesController.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Controllers\\CoursesController.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Controllers\\CoursesController.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAABBwMsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:26:01.162Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Program.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Program.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAewAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:25:50.493Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "EditInstructorViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Instructors\\EditInstructorViewModel.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\ViewModels\\Admin\\Instructors\\EditInstructorViewModel.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Instructors\\EditInstructorViewModel.cs",
-              "RelativeToolTip": "eLearningAppMVC\\ViewModels\\Admin\\Instructors\\EditInstructorViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:25:50.264Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CreateInstructorViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Instructors\\CreateInstructorViewModel.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\ViewModels\\Admin\\Instructors\\CreateInstructorViewModel.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Instructors\\CreateInstructorViewModel.cs",
-              "RelativeToolTip": "eLearningAppMVC\\ViewModels\\Admin\\Instructors\\CreateInstructorViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:25:50.178Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "InstructorService.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\InstructorService.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\InstructorService.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\InstructorService.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Services\\InstructorService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:25:43.757Z",
+              "WhenOpened": "2026-11-25T10:29:45.371Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "IInstructorService.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\IInstructorService.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\IInstructorService.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\IInstructorService.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Services\\IInstructorService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Program.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAewAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:25:43.642Z",
+              "WhenOpened": "2026-11-25T10:29:07.518Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Edit.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Edit.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:30:00.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CourseFormViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Courses\\CourseFormViewModel.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\ViewModels\\Admin\\Courses\\CourseFormViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\ViewModels\\Admin\\Courses\\CourseFormViewModel.cs",
+              "RelativeToolTip": "eLearningAppMVC\\ViewModels\\Admin\\Courses\\CourseFormViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:29:33.711Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CourseService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\CourseService.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\CourseService.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\CourseService.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Services\\CourseService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:29:25.353Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ICourseService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ICourseService.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\ICourseService.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ICourseService.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Services\\ICourseService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:29:25.3Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Delete.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Delete.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:30:06.552Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Details.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Details.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Details.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:30:06.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Create.cshtml",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Create.cshtml",
+              "RelativeToolTip": "eLearningAppMVC\\Areas\\Admin\\Views\\Courses\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T10:30:00.48Z",
               "EditorCaption": ""
             }
           ]

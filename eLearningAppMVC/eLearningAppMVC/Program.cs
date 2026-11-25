@@ -24,6 +24,7 @@ builder.Services.AddScoped<IServiceCardService, ServiceCardService>();
 builder.Services.AddScoped<IAboutSectionService, AboutSectionService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IInstructorService, InstructorService>();
+builder.Services.AddScoped<ICourseService, CourseService>();
 
 var app = builder.Build();
 
