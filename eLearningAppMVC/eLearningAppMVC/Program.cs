@@ -22,6 +22,7 @@ builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 builder.Services.AddScoped<IHeroSlideService, HeroSlideService>();
 builder.Services.AddScoped<IServiceCardService, ServiceCardService>();
 builder.Services.AddScoped<IAboutSectionService, AboutSectionService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 var app = builder.Build();
 
