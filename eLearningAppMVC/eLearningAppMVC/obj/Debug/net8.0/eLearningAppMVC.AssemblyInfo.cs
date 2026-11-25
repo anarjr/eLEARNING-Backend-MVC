@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("eLearningAppMVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97e4bc7efeaee1453646eb13a4b2ddef824cd47e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0fbff97ed515bb30aa8ff782989e9bf627d5d7ca")]
 [assembly: System.Reflection.AssemblyProductAttribute("eLearningAppMVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("eLearningAppMVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
