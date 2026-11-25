@@ -19,6 +19,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddDefaultTokenProviders();
 
 builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
+builder.Services.AddScoped<IHeroSlideService, HeroSlideService>();
 
 var app = builder.Build();
 

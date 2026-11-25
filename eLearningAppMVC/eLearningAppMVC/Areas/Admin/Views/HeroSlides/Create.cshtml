@@ -1,0 +1,69 @@
+@model eLearningAppMVC.ViewModels.Admin.HeroSlides.CreateHeroSlideViewModel
+
+@{
+    ViewData["Title"] = "Add Hero Slide";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Hero Slides</a>
+    <h2 class="h3 mt-3">Add Hero Slide</h2>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="SubTitle" class="form-label"></label>
+                    <input asp-for="SubTitle" class="form-control">
+                    <span asp-validation-for="SubTitle" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control">
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PrimaryButtonText" class="form-label"></label>
+                    <input asp-for="PrimaryButtonText" class="form-control">
+                    <span asp-validation-for="PrimaryButtonText" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PrimaryButtonLink" class="form-label"></label>
+                    <input asp-for="PrimaryButtonLink" class="form-control">
+                    <span asp-validation-for="PrimaryButtonLink" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="SecondaryButtonText" class="form-label"></label>
+                    <input asp-for="SecondaryButtonText" class="form-control">
+                    <span asp-validation-for="SecondaryButtonText" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="SecondaryButtonLink" class="form-label"></label>
+                    <input asp-for="SecondaryButtonLink" class="form-control">
+                    <span asp-validation-for="SecondaryButtonLink" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Order" class="form-label"></label>
+                    <input asp-for="Order" class="form-control" type="number">
+                    <span asp-validation-for="Order" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Image" class="form-label">Slide image (.jpg, .jpeg, .png, .webp; max 2 MB)</label>
+                    <input asp-for="Image" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp">
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Create Slide</button>
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
