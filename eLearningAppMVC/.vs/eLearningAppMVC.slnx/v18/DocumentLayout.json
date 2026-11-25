@@ -3,36 +3,40 @@
   "WorkspaceRootPath": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\imageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\imageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\iimageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\iimageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\maxfilesizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\maxfilesizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\extensions\\paginationextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\extensions\\paginationextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\allowedextensionsattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\allowedextensionsattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\allowedextensionsattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\allowedextensionsattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\extensions\\paginationextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\extensions\\paginationextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\helpers\\maxfilesizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\helpers\\maxfilesizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\iimageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\iimageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\services\\imageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\services\\imageuploadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|c:\\users\\admin\\desktop\\elearn\u0130ng-mvc\\elearningappmvc\\elearningappmvc\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{34114A07-7697-0415-0BE9-56E37EA4F53E}|eLearningAppMVC\\eLearningAppMVC.csproj|solutionrelative:elearningappmvc\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,37 +46,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1027,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Program.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Program.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:01:43.079Z",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\appsettings.json",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\appsettings.json",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\appsettings.json",
+              "RelativeToolTip": "eLearningAppMVC\\appsettings.json",
+              "ViewState": "AgIAAAcAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-25T10:04:24.97Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ImageUploadService.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ImageUploadService.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\ImageUploadService.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ImageUploadService.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Services\\ImageUploadService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T10:01:40.513Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "IImageUploadService.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\IImageUploadService.cs",
               "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\IImageUploadService.cs",
@@ -85,7 +76,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "MaxFileSizeAttribute.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\MaxFileSizeAttribute.cs",
               "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\MaxFileSizeAttribute.cs",
@@ -94,19 +85,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T09:59:19.525Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "PagedResult.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\PagedResult.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\PagedResult.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\PagedResult.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Helpers\\PagedResult.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T09:59:19.446Z",
               "EditorCaption": ""
             },
             {
@@ -124,20 +102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AllowedExtensionsAttribute.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
-              "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
-              "RelativeToolTip": "eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T09:59:19.605Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "PaginationExtensions.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\Extensions\\PaginationExtensions.cs",
               "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\Extensions\\PaginationExtensions.cs",
@@ -146,6 +111,58 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T09:59:18.991Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\PagedResult.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\PagedResult.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\PagedResult.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Helpers\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T09:59:19.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AllowedExtensionsAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Helpers\\AllowedExtensionsAttribute.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T09:59:19.605Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ImageUploadService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ImageUploadService.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Services\\ImageUploadService.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Services\\ImageUploadService.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Services\\ImageUploadService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:01:40.513Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeDocumentMoniker": "eLearningAppMVC\\Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\Desktop\\eLEARN\u0130NG-MVC\\eLearningAppMVC\\eLearningAppMVC\\Program.cs",
+              "RelativeToolTip": "eLearningAppMVC\\Program.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAuwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:01:43.079Z",
               "EditorCaption": ""
             }
           ]
