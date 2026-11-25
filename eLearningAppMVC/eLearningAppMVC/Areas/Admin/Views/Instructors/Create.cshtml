@@ -1,0 +1,21 @@
+@model eLearningAppMVC.ViewModels.Admin.Instructors.CreateInstructorViewModel
+
+@{
+    ViewData["Title"] = "Add Instructor";
+}
+
+<div class="mb-4"><a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Instructors</a><h2 class="h3 mt-3">Add Instructor</h2></div>
+<div class="card shadow-sm border-0"><div class="card-body p-4">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control"><span asp-validation-for="FullName" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Designation" class="form-label"></label><input asp-for="Designation" class="form-control"><span asp-validation-for="Designation" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="FacebookUrl" class="form-label"></label><input asp-for="FacebookUrl" class="form-control" type="url" placeholder="https://facebook.com/..."><span asp-validation-for="FacebookUrl" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="TwitterUrl" class="form-label">X / Twitter URL</label><input asp-for="TwitterUrl" class="form-control" type="url" placeholder="https://x.com/..."><span asp-validation-for="TwitterUrl" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="InstagramUrl" class="form-label"></label><input asp-for="InstagramUrl" class="form-control" type="url" placeholder="https://instagram.com/..."><span asp-validation-for="InstagramUrl" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Image" class="form-label">Profile image (.jpg, .jpeg, .png, .webp; max 2 MB)</label><input asp-for="Image" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp"><span asp-validation-for="Image" class="text-danger"></span></div>
+        </div>
+        <div class="mt-4"><button type="submit" class="btn btn-primary">Create Instructor</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a></div>
+    </form>
+</div></div>
