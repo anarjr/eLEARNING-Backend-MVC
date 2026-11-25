@@ -31,6 +31,7 @@ builder.Services.AddScoped<IFooterLinkService, FooterLinkService>();
 builder.Services.AddScoped<IGalleryImageService, GalleryImageService>();
 builder.Services.AddScoped<ISectionHeadingService, SectionHeadingService>();
 builder.Services.AddScoped<ISubscriberService, SubscriberService>();
+builder.Services.AddScoped<IAdminUserService, AdminUserService>();
 
 var app = builder.Build();
 
