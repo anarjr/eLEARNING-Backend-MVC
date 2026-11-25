@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - eLEARNING Admin</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" asp-append-version="true">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --admin-primary: #06BBCC;
+            --admin-dark: #181d38;
+        }
+
+        body { min-height: 100vh; background: #f5f7fa; }
+        .admin-sidebar { width: 260px; min-height: 100vh; background: var(--admin-dark); }
+        .admin-brand { color: var(--admin-primary); }
+        .admin-sidebar .nav-link { color: #d7d9e0; padding: .7rem 1rem; border-radius: .25rem; }
+        .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { color: #fff; background: var(--admin-primary); }
+        .admin-sidebar .nav-link i { width: 1.5rem; }
+        .admin-topbar { background: #fff; }
+        .admin-content { min-width: 0; }
+        .dashboard-card { border: 0; border-left: 4px solid var(--admin-primary); }
+        .dashboard-card .count { color: var(--admin-dark); }
+        .text-admin-primary { color: var(--admin-primary); }
+        @@media (max-width: 767.98px) {
+            .admin-sidebar { width: 100%; min-height: auto; }
+            .admin-shell { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-shell d-flex">
+        <aside class="admin-sidebar flex-shrink-0 p-3">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="admin-brand d-flex align-items-center mb-4 text-decoration-none">
+                <i class="fa fa-book me-2"></i><span class="fs-4 fw-bold">eLEARNING</span>
+            </a>
+            <div class="text-uppercase text-white-50 small fw-bold mb-2">Administration</div>
+            <nav class="nav nav-pills flex-column gap-1">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a asp-area="Admin" asp-controller="HeroSlides" asp-action="Index" class="nav-link"><i class="fas fa-images"></i> Hero Slides</a>
+                <a asp-area="Admin" asp-controller="Services" asp-action="Index" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a>
+                <a asp-area="Admin" asp-controller="About" asp-action="Edit" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="nav-link"><i class="fas fa-list"></i> Categories</a>
+                <a asp-area="Admin" asp-controller="Instructors" asp-action="Index" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Instructors</a>
+                <a asp-area="Admin" asp-controller="Courses" asp-action="Index" class="nav-link"><i class="fas fa-book-open"></i> Courses</a>
+                <a asp-area="Admin" asp-controller="Testimonials" asp-action="Index" class="nav-link"><i class="fas fa-comment-dots"></i> Testimonials</a>
+                <a asp-area="Admin" asp-controller="SiteSetting" asp-action="Edit" class="nav-link"><i class="fas fa-cog"></i> Site Settings</a>
+                <a asp-area="Admin" asp-controller="FooterLinks" asp-action="Index" class="nav-link"><i class="fas fa-link"></i> Footer Links</a>
+                <a asp-area="Admin" asp-controller="GalleryImages" asp-action="Index" class="nav-link"><i class="fas fa-photo-video"></i> Gallery</a>
+                <a asp-area="Admin" asp-controller="SectionHeadings" asp-action="Index" class="nav-link"><i class="fas fa-heading"></i> Section Headings</a>
+                <a asp-area="Admin" asp-controller="Subscribers" asp-action="Index" class="nav-link"><i class="fas fa-envelope"></i> Subscribers</a>
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="nav-link"><i class="fas fa-users"></i> Users</a>
+            </nav>
+        </aside>
+
+        <div class="admin-content flex-grow-1">
+            <header class="admin-topbar shadow-sm px-4 py-3 d-flex justify-content-between align-items-center">
+                <h1 class="h5 mb-0">Admin Panel</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="text-decoration-none text-dark">View Site</a>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Log Out</button>
+                    </form>
+                </div>
+            </header>
+            <main class="p-4">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

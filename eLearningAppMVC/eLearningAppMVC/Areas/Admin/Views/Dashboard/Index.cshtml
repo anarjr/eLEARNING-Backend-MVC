@@ -1,0 +1,48 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var cards = new (string Title, int Count, string Icon, string Controller, string Action)[]
+    {
+        ("Hero Slides", Model.HeroSlideCount, "fa-images", "HeroSlides", "Index"),
+        ("Services", Model.ServiceCount, "fa-concierge-bell", "Services", "Index"),
+        ("About Sections", Model.AboutSectionCount, "fa-info-circle", "About", "Edit"),
+        ("About Features", Model.AboutFeatureCount, "fa-list-ul", "About", "Edit"),
+        ("Categories", Model.CategoryCount, "fa-list", "Categories", "Index"),
+        ("Instructors", Model.InstructorCount, "fa-chalkboard-teacher", "Instructors", "Index"),
+        ("Courses", Model.CourseCount, "fa-book-open", "Courses", "Index"),
+        ("Testimonials", Model.TestimonialCount, "fa-comment-dots", "Testimonials", "Index"),
+        ("Site Settings", Model.SiteSettingCount, "fa-cog", "SiteSetting", "Edit"),
+        ("Footer Links", Model.FooterLinkCount, "fa-link", "FooterLinks", "Index"),
+        ("Gallery Images", Model.GalleryImageCount, "fa-photo-video", "GalleryImages", "Index"),
+        ("Section Headings", Model.SectionHeadingCount, "fa-heading", "SectionHeadings", "Index"),
+        ("Subscribers", Model.SubscriberCount, "fa-envelope", "Subscribers", "Index"),
+        ("Users", Model.UserCount, "fa-users", "Users", "Index")
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="h3 mb-1">Dashboard</h2>
+        <p class="text-muted mb-0">Overview of your eLEARNING website content.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var card in cards)
+    {
+        <div class="col-12 col-sm-6 col-xl-3">
+            <a asp-area="Admin" asp-controller="@card.Controller" asp-action="@card.Action" class="text-decoration-none">
+                <div class="card dashboard-card shadow-sm h-100">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small mb-2">@card.Title</div>
+                            <div class="count fs-3 fw-bold">@card.Count</div>
+                        </div>
+                        <i class="fas @card.Icon fa-2x text-admin-primary"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
