@@ -30,6 +30,7 @@ builder.Services.AddScoped<ISiteSettingService, SiteSettingService>();
 builder.Services.AddScoped<IFooterLinkService, FooterLinkService>();
 builder.Services.AddScoped<IGalleryImageService, GalleryImageService>();
 builder.Services.AddScoped<ISectionHeadingService, SectionHeadingService>();
+builder.Services.AddScoped<ISubscriberService, SubscriberService>();
 
 var app = builder.Build();
 
