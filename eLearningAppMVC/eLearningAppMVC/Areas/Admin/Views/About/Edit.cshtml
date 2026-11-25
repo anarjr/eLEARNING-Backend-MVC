@@ -1,0 +1,44 @@
+@model eLearningAppMVC.ViewModels.Admin.About.AboutEditViewModel
+
+@{
+    ViewData["Title"] = "Edit About Section";
+}
+
+<div class="mb-4"><h2 class="h3 mb-1">About Section</h2><p class="text-muted mb-0">Edit the home page about content and feature list.</p></div>
+<div class="card shadow-sm border-0"><div class="card-body p-4">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input asp-for="Id" type="hidden">
+        <input asp-for="CurrentImageUrl" type="hidden">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <h3 class="h5 mb-3">Section Content</h3>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="SectionTitle" class="form-label"></label><input asp-for="SectionTitle" class="form-control"><span asp-validation-for="SectionTitle" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control"><span asp-validation-for="Title" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Paragraph1" class="form-label"></label><textarea asp-for="Paragraph1" class="form-control" rows="3"></textarea><span asp-validation-for="Paragraph1" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Paragraph2" class="form-label"></label><textarea asp-for="Paragraph2" class="form-control" rows="3"></textarea><span asp-validation-for="Paragraph2" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="ButtonText" class="form-label"></label><input asp-for="ButtonText" class="form-control"><span asp-validation-for="ButtonText" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="ButtonLink" class="form-label"></label><input asp-for="ButtonLink" class="form-control"><span asp-validation-for="ButtonLink" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Image" class="form-label">Replace image (optional; .jpg, .jpeg, .png, .webp; max 2 MB)</label><input asp-for="Image" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp"><span asp-validation-for="Image" class="text-danger"></span></div>
+            <div class="col-md-6"><div class="text-muted small mb-2">Current image</div><img src="@Url.Content($"~/{Model.CurrentImageUrl}")" alt="About section" class="rounded" style="max-width: 240px; max-height: 140px; object-fit: cover;"></div>
+        </div>
+
+        <hr class="my-4">
+        <h3 class="h5 mb-3">Feature List</h3>
+        <p class="text-muted small">Add a feature by entering text in the last row. Mark a row to remove it.</p>
+        <div class="row g-2 align-items-center mb-2 text-muted small fw-bold"><div class="col-md-7">Feature text</div><div class="col-md-2">Order</div><div class="col-md-3">Remove</div></div>
+        @for (var index = 0; index <= Model.Features.Count; index++)
+        {
+            var isNewFeature = index == Model.Features.Count;
+            <div class="row g-2 align-items-start mb-2">
+                <input asp-for="Features[index].Id" type="hidden">
+                <div class="col-md-7">
+                    <input asp-for="Features[index].Text" class="form-control" placeholder="@(isNewFeature ? "Add a feature" : "Feature text")">
+                    <span asp-validation-for="Features[index].Text" class="text-danger"></span>
+                </div>
+                <div class="col-md-2"><input asp-for="Features[index].Order" class="form-control" type="number" aria-label="Feature order"></div>
+                <div class="col-md-3"><div class="form-check mt-2"><input asp-for="Features[index].Delete" class="form-check-input"><label asp-for="Features[index].Delete" class="form-check-label">Remove</label></div></div>
+            </div>
+        }
+        <div class="mt-4"><button type="submit" class="btn btn-primary">Save About Section</button></div>
+    </form>
+</div></div>

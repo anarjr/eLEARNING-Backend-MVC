@@ -20,6 +20,8 @@ builder.Services.AddIdentity<AppUser, IdentityRole>()
 
 builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 builder.Services.AddScoped<IHeroSlideService, HeroSlideService>();
+builder.Services.AddScoped<IServiceCardService, ServiceCardService>();
+builder.Services.AddScoped<IAboutSectionService, AboutSectionService>();
 
 var app = builder.Build();
 
