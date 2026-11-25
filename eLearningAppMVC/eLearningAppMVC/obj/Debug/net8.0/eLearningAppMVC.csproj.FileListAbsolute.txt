@@ -34,7 +34,6 @@ C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\swae.build.ex.cache
-C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\eLearningAppMVC.dll
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\refint\eLearningAppMVC.dll
 C:\Users\Admin\Desktop\eLEARNİNG-MVC\eLearningAppMVC\eLearningAppMVC\obj\Debug\net8.0\eLearningAppMVC.pdb
