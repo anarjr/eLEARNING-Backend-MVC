@@ -12,7 +12,6 @@ namespace eLearningAppMVC.Areas.Admin.Controllers;
 [Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class GalleryImageController : Controller
 {
-    private const int PageSize = 10;
     private readonly IGalleryImageService _service;
     /// <summary>Initializes the controller.</summary>
     /// <param name="service">The gallery image service.</param>
@@ -24,10 +23,9 @@ public sealed class GalleryImageController : Controller
     /// <returns>The paged gallery images.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
-    public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        if (page < 1) return BadRequest();
-        return View(await _service.GetPageAsync(page, PageSize, cancellationToken));
+        return View(await _service.GetAllAsync(cancellationToken));
     }
 
     /// <summary>Displays one gallery image.</summary>
@@ -36,9 +34,10 @@ public sealed class GalleryImageController : Controller
     /// <returns>The details page or not found.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
-    public async Task<IActionResult> Detail(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Detail(int? id, CancellationToken cancellationToken)
     {
-        var image = await _service.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var image = await _service.GetByIdAsync(id.Value, cancellationToken);
         return image is null ? NotFound() : View(image);
     }
 
@@ -57,10 +56,9 @@ public sealed class GalleryImageController : Controller
     public async Task<IActionResult> Create(GalleryImageCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
-        if (model.Image is null) return BadRequest();
         try
         {
-            await _service.CreateAsync(new GalleryImage { Order = model.Order }, model.Image, cancellationToken);
+            await _service.CreateAsync(model, cancellationToken);
             return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
@@ -76,9 +74,10 @@ public sealed class GalleryImageController : Controller
     /// <returns>The edit form or not found.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
     {
-        var image = await _service.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var image = await _service.GetByIdAsync(id.Value, cancellationToken);
         return image is null ? NotFound() : View(new GalleryImageEditVM
         {
             Id = image.Id, Order = image.Order, CurrentImageUrl = image.ImageUrl
@@ -92,16 +91,15 @@ public sealed class GalleryImageController : Controller
     /// <returns>The list, an invalid form, or not found.</returns>
     [HttpPost, ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, GalleryImageEditVM model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, GalleryImageEditVM model, CancellationToken cancellationToken)
     {
-        if (id != model.Id) return BadRequest();
+        if (id is null) return BadRequest();
+        if (id.Value != model.Id) return BadRequest();
         if (!ModelState.IsValid) return View(model);
-        var image = await _service.GetByIdAsync(id, cancellationToken);
-        if (image is null) return NotFound();
-        image.Order = model.Order;
         try
         {
-            return await _service.UpdateAsync(image, model.Image, cancellationToken) ? RedirectToAction(nameof(Index)) : NotFound();
+            await _service.EditAsync(model, cancellationToken);
+            return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
         {
@@ -116,9 +114,10 @@ public sealed class GalleryImageController : Controller
     /// <returns>The confirmation or not found.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Delete(int? id, CancellationToken cancellationToken)
     {
-        var image = await _service.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var image = await _service.GetByIdAsync(id.Value, cancellationToken);
         return image is null ? NotFound() : View(image);
     }
 
@@ -128,8 +127,20 @@ public sealed class GalleryImageController : Controller
     /// <returns>The list or not found.</returns>
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteConfirmed(int? id, CancellationToken cancellationToken)
     {
-        return await _service.DeleteAsync(id, cancellationToken) ? RedirectToAction(nameof(Index)) : NotFound();
+        if (id is null) return BadRequest();
+
+        try
+        {
+            await _service.DeleteCheckedAsync(id.Value, cancellationToken);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            var image = await _service.GetByIdAsync(id.Value, cancellationToken);
+            return image is null ? NotFound() : View("Delete", image);
+        }
     }
 }

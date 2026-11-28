@@ -19,7 +19,10 @@
                 <dt class="col-sm-4">Instructor</dt><dd class="col-sm-8">@Model.Instructor.FullName</dd>
                 <dt class="col-sm-4">Created</dt><dd class="col-sm-8">@Model.CreateDate.ToString("yyyy-MM-dd")</dd>
             </dl>
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+            @if (User.IsInRole("SuperAdmin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+            }
         </div>
     </div>
 </div></div>

@@ -44,9 +44,10 @@ public sealed class CourseController : Controller
     /// <returns>The course details page or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
-    public async Task<IActionResult> Detail(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Detail(int? id, CancellationToken cancellationToken)
     {
-        var course = await _courseService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var course = await _courseService.GetByIdAsync(id.Value, cancellationToken);
         return course is null ? NotFound() : View(course);
     }
 
@@ -82,10 +83,9 @@ public sealed class CourseController : Controller
             return View(model);
         }
 
-        var course = ToEntity(model);
         try
         {
-            await _courseService.CreateAsync(course, model.Image!, cancellationToken);
+            await _courseService.CreateAsync(model, cancellationToken);
             return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
@@ -102,9 +102,10 @@ public sealed class CourseController : Controller
     /// <returns>The edit form or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
     {
-        var course = await _courseService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var course = await _courseService.GetByIdAsync(id.Value, cancellationToken);
         if (course is null)
         {
             return NotFound();
@@ -122,9 +123,10 @@ public sealed class CourseController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, CourseFormVM model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, CourseFormVM model, CancellationToken cancellationToken)
     {
-        if (id != model.Id)
+        if (id is null) return BadRequest();
+        if (id.Value != model.Id)
         {
             return BadRequest();
         }
@@ -138,9 +140,8 @@ public sealed class CourseController : Controller
 
         try
         {
-            return await _courseService.UpdateAsync(ToEntity(model), model.Image, cancellationToken)
-                ? RedirectToAction(nameof(Index))
-                : NotFound();
+            await _courseService.EditAsync(model, cancellationToken);
+            return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
         {
@@ -156,9 +157,10 @@ public sealed class CourseController : Controller
     /// <returns>The confirmation page or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Delete(int? id, CancellationToken cancellationToken)
     {
-        var course = await _courseService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var course = await _courseService.GetByIdAsync(id.Value, cancellationToken);
         return course is null ? NotFound() : View(course);
     }
 
@@ -169,11 +171,21 @@ public sealed class CourseController : Controller
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteConfirmed(int? id, CancellationToken cancellationToken)
     {
-        return await _courseService.DeleteAsync(id, cancellationToken)
-            ? RedirectToAction(nameof(Index))
-            : NotFound();
+        if (id is null) return BadRequest();
+
+        try
+        {
+            await _courseService.DeleteCheckedAsync(id.Value, cancellationToken);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            var course = await _courseService.GetByIdAsync(id.Value, cancellationToken);
+            return course is null ? NotFound() : View("Delete", course);
+        }
     }
 
     private async Task PopulateLookupsAsync(int? selectedCategoryId, int? selectedInstructorId, CancellationToken cancellationToken)
@@ -199,19 +211,6 @@ public sealed class CourseController : Controller
             ModelState.AddModelError(nameof(model.InstructorId), "Select a valid instructor.");
         }
     }
-
-    private static Course ToEntity(CourseFormVM model) => new()
-    {
-        Id = model.Id,
-        Title = model.Title.Trim(),
-        Price = model.Price,
-        Rating = model.Rating,
-        ReviewCount = model.ReviewCount,
-        DurationHours = model.DurationHours,
-        StudentCount = model.StudentCount,
-        CategoryId = model.CategoryId,
-        InstructorId = model.InstructorId
-    };
 
     private static CourseFormVM ToViewModel(Course course) => new()
     {

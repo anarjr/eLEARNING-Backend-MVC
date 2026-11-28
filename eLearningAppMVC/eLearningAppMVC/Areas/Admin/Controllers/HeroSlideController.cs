@@ -11,7 +11,6 @@ namespace eLearningAppMVC.Areas.Admin.Controllers;
 [Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class HeroSlideController : Controller
 {
-    private const int PageSize = 10;
     private readonly IHeroSlideService _heroSlideService;
 
     /// <summary>Initializes the controller with the hero slide service.</summary>
@@ -27,15 +26,9 @@ public sealed class HeroSlideController : Controller
     /// <returns>The hero slide list page.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
-    public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        if (page < 1)
-        {
-            return BadRequest();
-        }
-
-        var slides = await _heroSlideService.GetPageAsync(page, PageSize, cancellationToken);
-        return View(slides);
+        return View(await _heroSlideService.GetAllAsync(cancellationToken));
     }
 
     /// <summary>Displays one hero slide.</summary>
@@ -44,9 +37,10 @@ public sealed class HeroSlideController : Controller
     /// <returns>The details page or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
-    public async Task<IActionResult> Detail(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Detail(int? id, CancellationToken cancellationToken)
     {
-        var slide = await _heroSlideService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var slide = await _heroSlideService.GetByIdAsync(id.Value, cancellationToken);
         return slide is null ? NotFound() : View(slide);
     }
 
@@ -73,21 +67,9 @@ public sealed class HeroSlideController : Controller
             return View(model);
         }
 
-        var slide = new HeroSlide
-        {
-            SubTitle = model.SubTitle,
-            Title = model.Title,
-            Description = model.Description,
-            PrimaryButtonText = model.PrimaryButtonText,
-            PrimaryButtonLink = model.PrimaryButtonLink,
-            SecondaryButtonText = model.SecondaryButtonText,
-            SecondaryButtonLink = model.SecondaryButtonLink,
-            Order = model.Order
-        };
-
         try
         {
-            await _heroSlideService.CreateAsync(slide, model.Image!, cancellationToken);
+            await _heroSlideService.CreateAsync(model, cancellationToken);
             return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
@@ -103,9 +85,10 @@ public sealed class HeroSlideController : Controller
     /// <returns>The edit form or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
     {
-        var slide = await _heroSlideService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var slide = await _heroSlideService.GetByIdAsync(id.Value, cancellationToken);
         return slide is null ? NotFound() : View(ToEditViewModel(slide));
     }
 
@@ -117,9 +100,10 @@ public sealed class HeroSlideController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Edit(int id, HeroSlideEditVM model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int? id, HeroSlideEditVM model, CancellationToken cancellationToken)
     {
-        if (id != model.Id)
+        if (id is null) return BadRequest();
+        if (id.Value != model.Id)
         {
             return BadRequest();
         }
@@ -129,23 +113,10 @@ public sealed class HeroSlideController : Controller
             return View(model);
         }
 
-        var slide = new HeroSlide
-        {
-            Id = model.Id,
-            SubTitle = model.SubTitle,
-            Title = model.Title,
-            Description = model.Description,
-            PrimaryButtonText = model.PrimaryButtonText,
-            PrimaryButtonLink = model.PrimaryButtonLink,
-            SecondaryButtonText = model.SecondaryButtonText,
-            SecondaryButtonLink = model.SecondaryButtonLink,
-            Order = model.Order
-        };
-
         try
         {
-            var updated = await _heroSlideService.UpdateAsync(slide, model.Image, cancellationToken);
-            return updated ? RedirectToAction(nameof(Index)) : NotFound();
+            await _heroSlideService.EditAsync(model, cancellationToken);
+            return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
         {
@@ -160,9 +131,10 @@ public sealed class HeroSlideController : Controller
     /// <returns>The delete confirmation or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Delete(int? id, CancellationToken cancellationToken)
     {
-        var slide = await _heroSlideService.GetByIdAsync(id, cancellationToken);
+        if (id is null) return BadRequest();
+        var slide = await _heroSlideService.GetByIdAsync(id.Value, cancellationToken);
         return slide is null ? NotFound() : View(slide);
     }
 
@@ -173,10 +145,21 @@ public sealed class HeroSlideController : Controller
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteConfirmed(int? id, CancellationToken cancellationToken)
     {
-        var deleted = await _heroSlideService.DeleteAsync(id, cancellationToken);
-        return deleted ? RedirectToAction(nameof(Index)) : NotFound();
+        if (id is null) return BadRequest();
+
+        try
+        {
+            await _heroSlideService.DeleteCheckedAsync(id.Value, cancellationToken);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            var slide = await _heroSlideService.GetByIdAsync(id.Value, cancellationToken);
+            return slide is null ? NotFound() : View("Delete", slide);
+        }
     }
 
     private static HeroSlideEditVM ToEditViewModel(HeroSlide slide)

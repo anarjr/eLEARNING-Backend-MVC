@@ -26,10 +26,13 @@
                     <dt class="col-sm-4">Secondary button</dt><dd class="col-sm-8">@Model.SecondaryButtonText</dd>
                     <dt class="col-sm-4">Secondary link</dt><dd class="col-sm-8">@Model.SecondaryButtonLink</dd>
                 </dl>
-                <div class="mt-4">
-                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
-                </div>
+                @if (User.IsInRole("SuperAdmin"))
+                {
+                    <div class="mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+                    </div>
+                }
             </div>
         </div>
     </div>
