@@ -1,4 +1,5 @@
 ﻿using eLearningAppMVC.Helpers;
+using eLearningAppMVC.Helpers.Enums;
 using eLearningAppMVC.Helpers.Extensions;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.ViewModels.Admin.User;
@@ -11,7 +12,7 @@ namespace eLearningAppMVC.Services;
 /// <summary>Implements administrative user lookup and deletion.</summary>
 public sealed class AdminUserService : IAdminUserService
 {
-    private const string AdminRole = "Admin";
+    private static readonly string AdminRole = Roles.Admin.ToString();
     private readonly UserManager<AppUser> _userManager;
 
     /// <summary>Initializes the administrative user service.</summary>
