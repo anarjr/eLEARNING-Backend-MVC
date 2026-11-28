@@ -8,5 +8,8 @@
 <div class="card shadow-sm border-0"><div class="card-body p-4">
     <div class="d-flex align-items-center gap-3 mb-4"><i class="fa @Model.Icon fa-3x text-admin-primary"></i><h3 class="h4 mb-0">@Model.Title</h3></div>
     <dl class="row"><dt class="col-sm-3">Icon class</dt><dd class="col-sm-9">@Model.Icon</dd><dt class="col-sm-3">Description</dt><dd class="col-sm-9">@Model.Description</dd><dt class="col-sm-3">Order</dt><dd class="col-sm-9">@Model.Order</dd></dl>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+    @if (User.IsInRole("SuperAdmin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+    }
 </div></div>

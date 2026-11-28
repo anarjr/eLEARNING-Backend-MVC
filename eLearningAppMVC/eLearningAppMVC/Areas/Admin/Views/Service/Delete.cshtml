@@ -5,6 +5,7 @@
 }
 
 <div class="mb-4"><a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Services</a><h2 class="h3 mt-3">Delete Service</h2></div>
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
 <div class="card shadow-sm border-0"><div class="card-body p-4">
     <div class="alert alert-warning">Are you sure you want to delete this service card? This action cannot be undone.</div>
     <div class="d-flex align-items-center gap-3 mb-4"><i class="fa @Model.Icon fa-2x text-admin-primary"></i><div><h3 class="h5 mb-1">@Model.Title</h3><p class="text-muted mb-0">@Model.Description</p></div></div>
