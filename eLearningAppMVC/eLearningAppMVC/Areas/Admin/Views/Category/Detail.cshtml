@@ -1,4 +1,4 @@
-@model eLearningAppMVC.Models.Category
+@model eLearningAppMVC.ViewModels.Admin.Category.CategoryDetailVM
 
 @{
     ViewData["Title"] = "Category Details";
@@ -10,9 +10,12 @@
         <div class="col-md-5"><img src="@Url.Content($"~/{Model.ImageUrl}")" alt="@Model.Name" class="img-fluid rounded"></div>
         <div class="col-md-7">
             <h3 class="h4">@Model.Name</h3>
-            <dl class="row"><dt class="col-sm-5">Display order</dt><dd class="col-sm-7">@Model.Order</dd><dt class="col-sm-5">Assigned courses</dt><dd class="col-sm-7">@ViewData["CourseCount"]</dd></dl>
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
-            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+            <dl class="row"><dt class="col-sm-5">Display order</dt><dd class="col-sm-7">@Model.Order</dd><dt class="col-sm-5">Assigned courses</dt><dd class="col-sm-7">@Model.CourseCount</dd></dl>
+            @if (User.IsInRole("SuperAdmin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger ms-2">Delete</a>
+            }
         </div>
     </div>
 </div></div>

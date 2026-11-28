@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Edit Testimonial";
+    var imageUrl = Model.CurrentImageUrl.StartsWith("/") ? Url.Content($"~{Model.CurrentImageUrl}") : Url.Content($"~/{Model.CurrentImageUrl}");
 }
 
 <div class="mb-4"><a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Testimonials</a><h2 class="h3 mt-3">Edit Testimonial</h2></div>
@@ -14,7 +15,7 @@
             <div class="col-md-6"><label asp-for="Profession" class="form-label"></label><input asp-for="Profession" class="form-control"><span asp-validation-for="Profession" class="text-danger"></span></div>
             <div class="col-12"><label asp-for="Message" class="form-label"></label><textarea asp-for="Message" class="form-control" rows="5"></textarea><span asp-validation-for="Message" class="text-danger"></span></div>
             <div class="col-md-6"><label asp-for="Image" class="form-label">Replace image (optional; .jpg, .jpeg, .png, .webp; max 2 MB)</label><input asp-for="Image" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp"><span asp-validation-for="Image" class="text-danger"></span></div>
-            <div class="col-md-6"><div class="text-muted small mb-2">Current image</div><img src="@Url.Content($"~/{Model.CurrentImageUrl}")" alt="@Model.ClientName" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;"></div>
+            <div class="col-md-6"><div class="text-muted small mb-2">Current image</div><img src="@imageUrl" alt="@Model.ClientName" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover;"></div>
         </div>
         <div class="mt-4"><button type="submit" class="btn btn-primary">Save Changes</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a></div>
     </form>

@@ -56,7 +56,7 @@ public sealed class TestimonialService : ITestimonialService
         ArgumentNullException.ThrowIfNull(testimonial);
         ArgumentNullException.ThrowIfNull(image);
 
-        var imageUrl = await _imageUploadService.SaveAsync(image, cancellationToken);
+        var imageUrl = "/" + await _imageUploadService.SaveAsync(image, cancellationToken);
         var saved = false;
         try
         {
@@ -91,7 +91,7 @@ public sealed class TestimonialService : ITestimonialService
         }
 
         var previousImageUrl = existing.ImageUrl;
-        var replacementImageUrl = image is null ? null : await _imageUploadService.SaveAsync(image, cancellationToken);
+        var replacementImageUrl = image is null ? null : "/" + await _imageUploadService.SaveAsync(image, cancellationToken);
 
         existing.ClientName = testimonial.ClientName;
         existing.Profession = testimonial.Profession;
@@ -127,7 +127,7 @@ public sealed class TestimonialService : ITestimonialService
     /// <param name="id">The testimonial identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the testimonial was found and deleted.</returns>
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    private async Task<bool> DeleteEntityAsync(int id, CancellationToken cancellationToken)
     {
         var testimonial = await _dbContext.Testimonials
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
@@ -211,9 +211,9 @@ public sealed class TestimonialService : ITestimonialService
         }
     }
 
-    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        if (!await DeleteAsync(id, cancellationToken))
+        if (!await DeleteEntityAsync(id, cancellationToken))
         {
             throw new Exception("Testimonial not found.");
         }
@@ -222,7 +222,7 @@ public sealed class TestimonialService : ITestimonialService
     private static bool IsUploadedImage(string imageUrl)
     {
         if (string.IsNullOrWhiteSpace(imageUrl)) return false;
-        var normalizedPath = imageUrl.Replace('\\', '/');
+        var normalizedPath = imageUrl.Replace('\\', '/').TrimStart('/');
         return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
             || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
                 && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);

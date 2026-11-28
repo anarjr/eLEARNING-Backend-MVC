@@ -64,7 +64,7 @@ public sealed class InstructorService : IInstructorService
         ArgumentNullException.ThrowIfNull(instructor);
         ArgumentNullException.ThrowIfNull(image);
 
-        var imageUrl = await _imageUploadService.SaveAsync(image, cancellationToken);
+        var imageUrl = "/" + await _imageUploadService.SaveAsync(image, cancellationToken);
         var saved = false;
         try
         {
@@ -98,7 +98,7 @@ public sealed class InstructorService : IInstructorService
         }
 
         var previousImageUrl = existing.ImageUrl;
-        var replacementImageUrl = image is null ? null : await _imageUploadService.SaveAsync(image, cancellationToken);
+        var replacementImageUrl = image is null ? null : "/" + await _imageUploadService.SaveAsync(image, cancellationToken);
 
         existing.FullName = instructor.FullName;
         existing.Designation = instructor.Designation;
@@ -136,7 +136,7 @@ public sealed class InstructorService : IInstructorService
     /// <param name="id">The instructor identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the instructor was deleted; false if missing or still in use.</returns>
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    private async Task<bool> DeleteEntityAsync(int id, CancellationToken cancellationToken)
     {
         var instructor = await _dbContext.Instructors.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (instructor is null || await _dbContext.Courses.AnyAsync(course => course.InstructorId == id, cancellationToken))
@@ -229,9 +229,9 @@ public sealed class InstructorService : IInstructorService
         }
     }
 
-    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        if (!await DeleteAsync(id, cancellationToken))
+        if (!await DeleteEntityAsync(id, cancellationToken))
         {
             throw new Exception("Instructor not found or is in use.");
         }
@@ -240,7 +240,7 @@ public sealed class InstructorService : IInstructorService
     private static bool IsUploadedImage(string imageUrl)
     {
         if (string.IsNullOrWhiteSpace(imageUrl)) return false;
-        var normalizedPath = imageUrl.Replace('\\', '/');
+        var normalizedPath = imageUrl.Replace('\\', '/').TrimStart('/');
         return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
             || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
                 && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);

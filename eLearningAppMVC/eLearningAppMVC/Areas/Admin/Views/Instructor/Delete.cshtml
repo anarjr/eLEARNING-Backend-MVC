@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Delete Instructor";
     var courseCount = (int)(ViewData["CourseCount"] ?? 0);
+    var imageUrl = Model.ImageUrl.StartsWith("/") ? Url.Content($"~{Model.ImageUrl}") : Url.Content($"~/{Model.ImageUrl}");
 }
 
 <div class="mb-4"><a asp-action="Index" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Instructors</a><h2 class="h3 mt-3">Delete Instructor</h2></div>
@@ -17,7 +18,7 @@
         <div class="alert alert-warning">Are you sure you want to delete this instructor? This action cannot be undone.</div>
     }
     <div class="row g-4 align-items-center">
-        <div class="col-md-4"><img src="@Url.Content($"~/{Model.ImageUrl}")" alt="@Model.FullName" class="img-fluid rounded"></div>
+        <div class="col-md-4"><img src="@imageUrl" alt="@Model.FullName" class="img-fluid rounded"></div>
         <div class="col-md-8"><h3 class="h5">@Model.FullName</h3><p class="text-muted">@Model.Designation</p>
             @if (courseCount == 0)
             {

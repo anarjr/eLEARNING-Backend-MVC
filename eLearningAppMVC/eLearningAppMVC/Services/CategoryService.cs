@@ -133,7 +133,7 @@ public sealed class CategoryService : ICategoryService
     /// <param name="id">The category identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the category was deleted; false if missing or still in use.</returns>
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    private async Task<bool> DeleteEntityAsync(int id, CancellationToken cancellationToken)
     {
         var category = await _dbContext.Categories.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (category is null || await _dbContext.Courses.AnyAsync(course => course.CategoryId == id, cancellationToken))
@@ -205,9 +205,9 @@ public sealed class CategoryService : ICategoryService
         }
     }
 
-    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        if (!await DeleteAsync(id, cancellationToken))
+        if (!await DeleteEntityAsync(id, cancellationToken))
         {
             throw new Exception("Category not found or is in use.");
         }
