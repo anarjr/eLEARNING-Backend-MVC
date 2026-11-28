@@ -1,4 +1,11 @@
 ﻿@model eLearningAppMVC.ViewModels.Admin.User.UserDetailVM
 @{ ViewData["Title"] = "Delete User"; }
 <h2 class="mb-4">Delete User</h2>
-asp-action="Detail" asp-route-id="@Model.Id"
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+<div class="card card-body shadow-sm">
+    <p>Are you sure you want to delete <strong>@Model.FullName</strong> (@Model.Email)? This action cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Delete User</button>
+        <a asp-action="Detail" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

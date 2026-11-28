@@ -2,5 +2,8 @@
 @{ ViewData["Title"] = "User Details"; }
 <h2 class="mb-4">User Details</h2>
 <dl class="row card card-body"><dt class="col-sm-3">Full name</dt><dd class="col-sm-9">@Model.FullName</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Email status</dt><dd class="col-sm-9">@(Model.EmailConfirmed ? "Confirmed" : "Unconfirmed")</dd><dt class="col-sm-3">Account status</dt><dd class="col-sm-9">@(Model.IsLockedOut ? "Locked" : "Active")</dd><dt class="col-sm-3">Roles</dt><dd class="col-sm-9">@(Model.Roles.Count == 0 ? "None" : string.Join(", ", Model.Roles))</dd></dl>
-@if (!string.Equals(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, Model.Id, StringComparison.Ordinal)) { <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete User</a> }
+@if (User.IsInRole("SuperAdmin") && !string.Equals(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, Model.Id, StringComparison.Ordinal))
+{
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete User</a>
+}
 <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
