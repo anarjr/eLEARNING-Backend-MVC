@@ -1,0 +1,13 @@
+@model IReadOnlyList<eLearningAppMVC.Models.Service>
+
+@if (Model.Count > 0)
+{
+    <div class="container-xxl py-5"><div class="container"><div class="row g-4">
+        @foreach (var service in Model)
+        {
+            <div class="col-lg-3 col-sm-6"><div class="service-item text-center pt-3"><div class="p-4">
+                <i class="fa @service.Icon fa-3x text-primary mb-4"></i><h5 class="mb-3">@service.Title</h5><p>@service.Description</p>
+            </div></div></div>
+        }
+    </div></div></div>
+}

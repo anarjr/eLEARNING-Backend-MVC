@@ -1,0 +1,14 @@
+@model eLearningAppMVC.ViewModels.UI.HomeSectionVM<eLearningAppMVC.Models.Instructor>
+
+@if (Model.Items.Count > 0)
+{
+    <div class="container-xxl py-5" id="instructors"><div class="container">
+        <div class="text-center wow fadeInUp"><h6 class="section-title bg-white text-center text-primary px-3">@Model.SmallHeading</h6><h1 class="mb-5">@Model.Heading</h1></div>
+        <div class="row g-4">
+            @foreach (var instructor in Model.Items)
+            {
+                <div class="col-lg-3 col-md-6"><div class="team-item bg-light"><div class="overflow-hidden"><img class="img-fluid" src="@Url.Content($"~/{instructor.ImageUrl}")" alt="@instructor.FullName"></div><div class="text-center p-4"><h5 class="mb-0">@instructor.FullName</h5><small>@instructor.Designation</small></div></div></div>
+            }
+        </div>
+    </div></div>
+}
