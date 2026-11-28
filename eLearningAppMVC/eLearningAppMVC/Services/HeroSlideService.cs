@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.HeroSlide;
 
 namespace eLearningAppMVC.Services;
 
@@ -160,8 +161,70 @@ public sealed class HeroSlideService : IHeroSlideService
         return true;
     }
 
+    public Task<List<HeroSlide>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.HeroSlides.AsNoTracking()
+            .OrderBy(slide => slide.Order)
+            .ThenBy(slide => slide.Id)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(HeroSlideCreateVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Hero slide image is required.");
+        }
+
+        await CreateAsync(new HeroSlide
+        {
+            SubTitle = request.SubTitle,
+            Title = request.Title,
+            Description = request.Description,
+            PrimaryButtonText = request.PrimaryButtonText,
+            PrimaryButtonLink = request.PrimaryButtonLink,
+            SecondaryButtonText = request.SecondaryButtonText,
+            SecondaryButtonLink = request.SecondaryButtonLink,
+            Order = request.Order
+        }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(HeroSlideEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new HeroSlide
+        {
+            Id = request.Id,
+            SubTitle = request.SubTitle,
+            Title = request.Title,
+            Description = request.Description,
+            PrimaryButtonText = request.PrimaryButtonText,
+            PrimaryButtonLink = request.PrimaryButtonLink,
+            SecondaryButtonText = request.SecondaryButtonText,
+            SecondaryButtonLink = request.SecondaryButtonLink,
+            Order = request.Order
+        }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Hero slide not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Hero slide not found.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Instructor;
 
 namespace eLearningAppMVC.Services;
 
@@ -155,8 +156,93 @@ public sealed class InstructorService : IInstructorService
         return true;
     }
 
+    public Task<List<InstructorVM>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Instructors.AsNoTracking()
+            .OrderBy(instructor => instructor.FullName)
+            .ThenBy(instructor => instructor.Id)
+            .Select(instructor => new InstructorVM
+            {
+                Id = instructor.Id,
+                FullName = instructor.FullName,
+                Designation = instructor.Designation,
+                ImageUrl = instructor.ImageUrl,
+                FacebookUrl = instructor.FacebookUrl,
+                TwitterUrl = instructor.TwitterUrl,
+                InstagramUrl = instructor.InstagramUrl,
+                CourseCount = instructor.Courses.Count
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<InstructorDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Instructors.AsNoTracking()
+            .Where(instructor => instructor.Id == id)
+            .Select(instructor => new InstructorDetailVM
+            {
+                Id = instructor.Id,
+                FullName = instructor.FullName,
+                Designation = instructor.Designation,
+                ImageUrl = instructor.ImageUrl,
+                FacebookUrl = instructor.FacebookUrl,
+                TwitterUrl = instructor.TwitterUrl,
+                InstagramUrl = instructor.InstagramUrl,
+                CourseCount = instructor.Courses.Count
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(InstructorCreateVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Instructor image is required.");
+        }
+
+        await CreateAsync(new Instructor
+        {
+            FullName = request.FullName,
+            Designation = request.Designation,
+            FacebookUrl = request.FacebookUrl,
+            TwitterUrl = request.TwitterUrl,
+            InstagramUrl = request.InstagramUrl
+        }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(InstructorEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new Instructor
+        {
+            Id = request.Id,
+            FullName = request.FullName,
+            Designation = request.Designation,
+            FacebookUrl = request.FacebookUrl,
+            TwitterUrl = request.TwitterUrl,
+            InstagramUrl = request.InstagramUrl
+        }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Instructor not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Instructor not found or is in use.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

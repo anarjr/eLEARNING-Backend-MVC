@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.GalleryImage;
 
 namespace eLearningAppMVC.Services;
 
@@ -101,5 +102,49 @@ public sealed class GalleryImageService : IGalleryImageService
         return true;
     }
 
-    private static bool IsUploadedImage(string imageUrl) => imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+    public Task<List<GalleryImage>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.GalleryImages.AsNoTracking()
+            .OrderBy(image => image.Order)
+            .ThenBy(image => image.Id)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(GalleryImageCreateVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Gallery image is required.");
+        }
+
+        await CreateAsync(new GalleryImage { Order = request.Order }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(GalleryImageEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new GalleryImage { Id = request.Id, Order = request.Order }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Gallery image not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Gallery image not found.");
+        }
+    }
+
+    private static bool IsUploadedImage(string imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
+    }
 }

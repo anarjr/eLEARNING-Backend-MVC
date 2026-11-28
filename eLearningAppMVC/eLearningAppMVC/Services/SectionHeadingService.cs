@@ -4,6 +4,7 @@ using eLearningAppMVC.Helpers.Extensions;
 using eLearningAppMVC.Models;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.SectionHeading;
 
 namespace eLearningAppMVC.Services;
 
@@ -59,6 +60,30 @@ public sealed class SectionHeadingService : ISectionHeadingService
     /// <param name="id">The heading identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the heading was found and deleted.</returns>
+    public Task<List<SectionHeading>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        _dbContext.SectionHeadings.AsNoTracking().OrderBy(heading => heading.Section).ThenBy(heading => heading.Id)
+            .ToListAsync(cancellationToken);
+
+    public Task CreateAsync(SectionHeadingFormVM request, CancellationToken cancellationToken = default) =>
+        CreateAsync(new SectionHeading { Section = request.Section, SmallTitle = request.SmallTitle, Title = request.Title }, cancellationToken);
+
+    public async Task EditAsync(SectionHeadingFormVM request, CancellationToken cancellationToken = default)
+    {
+        var updated = await UpdateAsync(new SectionHeading
+        {
+            Id = request.Id,
+            Section = request.Section,
+            SmallTitle = request.SmallTitle,
+            Title = request.Title
+        }, cancellationToken);
+        if (!updated) throw new Exception("Section heading not found.");
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken)) throw new Exception("Section heading not found.");
+    }
+
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var heading = await _dbContext.SectionHeadings.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

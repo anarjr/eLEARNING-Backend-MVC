@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Course;
 
 namespace eLearningAppMVC.Services;
 
@@ -204,8 +205,72 @@ public sealed class CourseService : ICourseService
         return true;
     }
 
+    public Task<List<Course>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Courses.AsNoTracking()
+            .Include(course => course.Category)
+            .Include(course => course.Instructor)
+            .OrderBy(course => course.Title)
+            .ThenBy(course => course.Id)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(CourseFormVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Course image is required.");
+        }
+
+        await CreateAsync(new Course
+        {
+            Title = request.Title,
+            Price = request.Price,
+            Rating = request.Rating,
+            ReviewCount = request.ReviewCount,
+            DurationHours = request.DurationHours,
+            StudentCount = request.StudentCount,
+            CategoryId = request.CategoryId,
+            InstructorId = request.InstructorId
+        }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(CourseFormVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new Course
+        {
+            Id = request.Id,
+            Title = request.Title,
+            Price = request.Price,
+            Rating = request.Rating,
+            ReviewCount = request.ReviewCount,
+            DurationHours = request.DurationHours,
+            StudentCount = request.StudentCount,
+            CategoryId = request.CategoryId,
+            InstructorId = request.InstructorId
+        }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Course not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Course not found.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

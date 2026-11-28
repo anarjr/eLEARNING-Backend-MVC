@@ -3,6 +3,7 @@ using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Helpers.Extensions;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Service;
 
 namespace eLearningAppMVC.Services;
 
@@ -73,6 +74,37 @@ public sealed class ServiceCardService : IServiceCardService
     /// <param name="id">The service identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>Whether the service card was found and deleted.</returns>
+    public Task<List<Models.Service>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        _dbContext.Services.AsNoTracking().OrderBy(service => service.Order).ThenBy(service => service.Id)
+            .ToListAsync(cancellationToken);
+
+    public Task CreateAsync(ServiceFormVM request, CancellationToken cancellationToken = default) =>
+        CreateAsync(new Models.Service
+        {
+            Icon = request.Icon,
+            Title = request.Title,
+            Description = request.Description,
+            Order = request.Order
+        }, cancellationToken);
+
+    public async Task EditAsync(ServiceFormVM request, CancellationToken cancellationToken = default)
+    {
+        var updated = await UpdateAsync(new Models.Service
+        {
+            Id = request.Id,
+            Icon = request.Icon,
+            Title = request.Title,
+            Description = request.Description,
+            Order = request.Order
+        }, cancellationToken);
+        if (!updated) throw new Exception("Service not found.");
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken)) throw new Exception("Service not found.");
+    }
+
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var service = await _dbContext.Services.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

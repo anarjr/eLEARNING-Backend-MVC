@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Category;
 
 namespace eLearningAppMVC.Services;
 
@@ -152,8 +153,72 @@ public sealed class CategoryService : ICategoryService
         return true;
     }
 
+    public Task<List<CategoryVM>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Categories.AsNoTracking()
+            .OrderBy(category => category.Order)
+            .ThenBy(category => category.Id)
+            .Select(category => new CategoryVM
+            {
+                Id = category.Id,
+                Name = category.Name,
+                ImageUrl = category.ImageUrl,
+                Order = category.Order,
+                CourseCount = category.Courses.Count
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<CategoryDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Categories.AsNoTracking()
+            .Where(category => category.Id == id)
+            .Select(category => new CategoryDetailVM
+            {
+                Id = category.Id,
+                Name = category.Name,
+                ImageUrl = category.ImageUrl,
+                Order = category.Order,
+                CourseCount = category.Courses.Count
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(CategoryCreateVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Category image is required.");
+        }
+
+        await CreateAsync(new Category { Name = request.Name, Order = request.Order }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(CategoryEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new Category { Id = request.Id, Name = request.Name, Order = request.Order }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Category not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Category not found or is in use.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

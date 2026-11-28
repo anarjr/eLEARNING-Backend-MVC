@@ -1,5 +1,6 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
+using eLearningAppMVC.ViewModels.Admin.FooterLink;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -31,4 +32,9 @@ public interface IFooterLinkService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the link was found and deleted.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<FooterLink>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task CreateAsync(FooterLinkFormVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(FooterLinkFormVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

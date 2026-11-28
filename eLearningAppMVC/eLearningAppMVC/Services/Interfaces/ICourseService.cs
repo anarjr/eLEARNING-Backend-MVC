@@ -1,6 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
+using eLearningAppMVC.ViewModels.Admin.Course;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -57,4 +58,9 @@ public interface ICourseService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the course was found and deleted.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<Course>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task CreateAsync(CourseFormVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(CourseFormVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

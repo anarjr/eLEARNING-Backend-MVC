@@ -4,6 +4,7 @@ using eLearningAppMVC.Helpers.Extensions;
 using eLearningAppMVC.Models;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.FooterLink;
 
 namespace eLearningAppMVC.Services;
 
@@ -60,6 +61,37 @@ public sealed class FooterLinkService : IFooterLinkService
     /// <param name="id">The link identifier.</param>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the link was found and deleted.</returns>
+    public Task<List<FooterLink>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        _dbContext.FooterLinks.AsNoTracking().OrderBy(link => link.Group).ThenBy(link => link.Order).ThenBy(link => link.Id)
+            .ToListAsync(cancellationToken);
+
+    public Task CreateAsync(FooterLinkFormVM request, CancellationToken cancellationToken = default) =>
+        CreateAsync(new FooterLink
+        {
+            Title = request.Title,
+            Url = request.Url,
+            Order = request.Order,
+            Group = request.Group
+        }, cancellationToken);
+
+    public async Task EditAsync(FooterLinkFormVM request, CancellationToken cancellationToken = default)
+    {
+        var updated = await UpdateAsync(new FooterLink
+        {
+            Id = request.Id,
+            Title = request.Title,
+            Url = request.Url,
+            Order = request.Order,
+            Group = request.Group
+        }, cancellationToken);
+        if (!updated) throw new Exception("Footer link not found.");
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken)) throw new Exception("Footer link not found.");
+    }
+
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var link = await _dbContext.FooterLinks.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

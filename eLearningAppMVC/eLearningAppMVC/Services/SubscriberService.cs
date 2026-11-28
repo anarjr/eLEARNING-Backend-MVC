@@ -25,6 +25,14 @@ public sealed class SubscriberService : ISubscriberService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
+    public Task<List<Subscriber>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Subscribers.AsNoTracking()
+            .OrderByDescending(subscriber => subscriber.CreateDate)
+            .ThenBy(subscriber => subscriber.Id)
+            .ToListAsync(cancellationToken);
+    }
+
     /// <inheritdoc />
     public Task<Subscriber?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
@@ -45,6 +53,14 @@ public sealed class SubscriberService : ISubscriberService
         _dbContext.Subscribers.Remove(subscriber);
         await _dbContext.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Subscriber not found.");
+        }
     }
 
     /// <inheritdoc />

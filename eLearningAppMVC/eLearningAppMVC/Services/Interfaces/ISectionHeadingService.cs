@@ -1,5 +1,6 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
+using eLearningAppMVC.ViewModels.Admin.SectionHeading;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -31,4 +32,9 @@ public interface ISectionHeadingService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the heading was found and deleted.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<SectionHeading>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task CreateAsync(SectionHeadingFormVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(SectionHeadingFormVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

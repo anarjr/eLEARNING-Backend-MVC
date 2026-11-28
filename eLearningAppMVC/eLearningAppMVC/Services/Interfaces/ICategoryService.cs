@@ -1,6 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
+using eLearningAppMVC.ViewModels.Admin.Category;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -44,4 +45,10 @@ public interface ICategoryService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the category was deleted; false if missing or still in use.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<CategoryVM>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<CategoryDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default);
+    Task CreateAsync(CategoryCreateVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(CategoryEditVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

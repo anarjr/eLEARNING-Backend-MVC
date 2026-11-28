@@ -16,4 +16,6 @@ public interface IAboutSectionService
     /// <param name="cancellationToken">A token that can cancel the update.</param>
     /// <returns>Whether the about section and submitted feature identifiers are valid.</returns>
     Task<bool> UpdateAsync(AboutEditVM model, CancellationToken cancellationToken = default);
+
+    Task EditAsync(AboutEditVM request, CancellationToken cancellationToken = default);
 }

@@ -119,8 +119,21 @@ public sealed class AboutSectionService : IAboutSectionService
         return true;
     }
 
+    public async Task EditAsync(AboutEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (!await UpdateAsync(request, cancellationToken))
+        {
+            throw new Exception("About section not found or contains invalid feature identifiers.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

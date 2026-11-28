@@ -2,6 +2,7 @@ using eLearningAppMVC.Data;
 using eLearningAppMVC.Models;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.SiteSetting;
 
 namespace eLearningAppMVC.Services;
 
@@ -44,5 +45,25 @@ public sealed class SiteSettingService : ISiteSettingService
         existing.CopyrightText = settings.CopyrightText;
         await _dbContext.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    public async Task EditAsync(SiteSettingEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new SiteSetting
+        {
+            Id = request.Id,
+            SiteName = request.SiteName,
+            Address = request.Address,
+            Phone = request.Phone,
+            Email = request.Email,
+            TwitterUrl = request.TwitterUrl,
+            FacebookUrl = request.FacebookUrl,
+            YouTubeUrl = request.YouTubeUrl,
+            LinkedInUrl = request.LinkedInUrl,
+            NewsletterText = request.NewsletterText,
+            CopyrightText = request.CopyrightText
+        }, cancellationToken);
+        if (!updated) throw new Exception("Site settings not found.");
     }
 }

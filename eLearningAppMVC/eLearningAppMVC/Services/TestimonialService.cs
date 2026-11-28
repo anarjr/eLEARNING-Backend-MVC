@@ -5,6 +5,7 @@ using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Testimonial;
 
 namespace eLearningAppMVC.Services;
 
@@ -147,8 +148,83 @@ public sealed class TestimonialService : ITestimonialService
         return true;
     }
 
+    public Task<List<TestimonialVM>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Testimonials.AsNoTracking()
+            .OrderBy(testimonial => testimonial.ClientName)
+            .ThenBy(testimonial => testimonial.Id)
+            .Select(testimonial => new TestimonialVM
+            {
+                Id = testimonial.Id,
+                ClientName = testimonial.ClientName,
+                Profession = testimonial.Profession,
+                Message = testimonial.Message,
+                ImageUrl = testimonial.ImageUrl
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<TestimonialDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return _dbContext.Testimonials.AsNoTracking()
+            .Where(testimonial => testimonial.Id == id)
+            .Select(testimonial => new TestimonialDetailVM
+            {
+                Id = testimonial.Id,
+                ClientName = testimonial.ClientName,
+                Profession = testimonial.Profession,
+                Message = testimonial.Message,
+                ImageUrl = testimonial.ImageUrl
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task CreateAsync(TestimonialCreateVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.Image is null)
+        {
+            throw new Exception("Testimonial image is required.");
+        }
+
+        await CreateAsync(new Testimonial
+        {
+            ClientName = request.ClientName,
+            Profession = request.Profession,
+            Message = request.Message
+        }, request.Image, cancellationToken);
+    }
+
+    public async Task EditAsync(TestimonialEditVM request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var updated = await UpdateAsync(new Testimonial
+        {
+            Id = request.Id,
+            ClientName = request.ClientName,
+            Profession = request.Profession,
+            Message = request.Message
+        }, request.Image, cancellationToken);
+        if (!updated)
+        {
+            throw new Exception("Testimonial not found.");
+        }
+    }
+
+    public async Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default)
+    {
+        if (!await DeleteAsync(id, cancellationToken))
+        {
+            throw new Exception("Testimonial not found.");
+        }
+    }
+
     private static bool IsUploadedImage(string imageUrl)
     {
-        return imageUrl.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(imageUrl)) return false;
+        var normalizedPath = imageUrl.Replace('\\', '/');
+        return normalizedPath.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase)
+            || normalizedPath.StartsWith("img/", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(Path.GetFileNameWithoutExtension(normalizedPath), "N", out _);
     }
 }

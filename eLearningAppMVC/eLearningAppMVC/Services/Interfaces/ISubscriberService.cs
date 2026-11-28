@@ -30,4 +30,7 @@ public interface ISubscriberService
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>True when a new subscription was created; otherwise, false for a duplicate.</returns>
     Task<bool> SubscribeAsync(string email, CancellationToken cancellationToken = default);
+
+    Task<List<Subscriber>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

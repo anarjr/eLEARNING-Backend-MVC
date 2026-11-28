@@ -1,6 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
+using eLearningAppMVC.ViewModels.Admin.Instructor;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -44,4 +45,10 @@ public interface IInstructorService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the instructor was deleted; false if missing or still in use.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<InstructorVM>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<InstructorDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default);
+    Task CreateAsync(InstructorCreateVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(InstructorEditVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

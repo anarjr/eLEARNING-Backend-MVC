@@ -35,6 +35,22 @@ public sealed class AdminUserService : IAdminUserService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
+    public Task<List<UserVM>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return _userManager.Users.AsNoTracking()
+            .OrderBy(user => user.Email)
+            .ThenBy(user => user.Id)
+            .Select(user => new UserVM
+            {
+                Id = user.Id,
+                FullName = user.FullName,
+                Email = user.Email ?? string.Empty,
+                EmailConfirmed = user.EmailConfirmed,
+                IsLockedOut = user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow
+            })
+            .ToListAsync(cancellationToken);
+    }
+
     /// <inheritdoc />
     public async Task<UserDetailVM?> GetDetailsAsync(string id, CancellationToken cancellationToken = default)
     {
@@ -84,5 +100,19 @@ public sealed class AdminUserService : IAdminUserService
         }
 
         return AdminUserDeleteResult.Deleted;
+    }
+
+    public async Task DeleteCheckedAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var result = await DeleteAsync(id, cancellationToken);
+        if (result == AdminUserDeleteResult.NotFound)
+        {
+            throw new Exception("User not found.");
+        }
+
+        if (result == AdminUserDeleteResult.LastAdministrator)
+        {
+            throw new Exception("The last administrator cannot be deleted.");
+        }
     }
 }

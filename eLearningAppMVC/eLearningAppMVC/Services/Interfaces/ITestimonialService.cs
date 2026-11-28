@@ -1,6 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
+using eLearningAppMVC.ViewModels.Admin.Testimonial;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -38,4 +39,10 @@ public interface ITestimonialService
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>Whether the testimonial was found and deleted.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<TestimonialVM>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<TestimonialDetailVM?> GetDetailAsync(int id, CancellationToken cancellationToken = default);
+    Task CreateAsync(TestimonialCreateVM request, CancellationToken cancellationToken = default);
+    Task EditAsync(TestimonialEditVM request, CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(int id, CancellationToken cancellationToken = default);
 }

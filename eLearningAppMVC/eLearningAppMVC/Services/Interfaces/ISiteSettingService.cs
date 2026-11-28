@@ -1,4 +1,5 @@
 using eLearningAppMVC.Models;
+using eLearningAppMVC.ViewModels.Admin.SiteSetting;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -15,4 +16,6 @@ public interface ISiteSettingService
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>Whether a settings record was found and updated.</returns>
     Task<bool> UpdateAsync(SiteSetting settings, CancellationToken cancellationToken = default);
+
+    Task EditAsync(SiteSettingEditVM request, CancellationToken cancellationToken = default);
 }

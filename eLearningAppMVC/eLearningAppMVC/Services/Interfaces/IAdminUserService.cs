@@ -24,4 +24,7 @@ public interface IAdminUserService
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>The outcome of the deletion attempt.</returns>
     Task<AdminUserDeleteResult> DeleteAsync(string id, CancellationToken cancellationToken = default);
+
+    Task<List<UserVM>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task DeleteCheckedAsync(string id, CancellationToken cancellationToken = default);
 }
