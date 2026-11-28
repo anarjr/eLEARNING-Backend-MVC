@@ -1,7 +1,7 @@
-using eLearningAppMVC.Helpers.Enums;
+﻿using eLearningAppMVC.Helpers.Enums;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.FooterLinks;
+using eLearningAppMVC.ViewModels.Admin.FooterLink;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -43,14 +43,14 @@ public sealed class FooterLinksController : Controller
     /// <summary>Displays the footer link creation form.</summary>
     /// <returns>The creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new FooterLinkFormViewModel());
+    public IActionResult Create() => View(new FooterLinkFormVM());
 
     /// <summary>Creates a footer link.</summary>
     /// <param name="model">The submitted footer link values.</param>
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The list or the form with validation errors.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(FooterLinkFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(FooterLinkFormVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
         await _service.CreateAsync(ToEntity(model), cancellationToken);
@@ -74,7 +74,7 @@ public sealed class FooterLinksController : Controller
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The list, an invalid form, or not found.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, FooterLinkFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, FooterLinkFormVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id) return BadRequest();
         if (!ModelState.IsValid) return View(model);
@@ -100,12 +100,12 @@ public sealed class FooterLinksController : Controller
     public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken) =>
         await _service.DeleteAsync(id, cancellationToken) ? RedirectToAction(nameof(Index)) : NotFound();
 
-    private static FooterLink ToEntity(FooterLinkFormViewModel model) => new()
+    private static FooterLink ToEntity(FooterLinkFormVM model) => new()
     {
         Id = model.Id, Title = model.Title.Trim(), Url = model.Url.Trim(), Order = model.Order, Group = model.Group
     };
 
-    private static FooterLinkFormViewModel ToViewModel(FooterLink link) => new()
+    private static FooterLinkFormVM ToViewModel(FooterLink link) => new()
     {
         Id = link.Id, Title = link.Title, Url = link.Url, Order = link.Order, Group = link.Group
     };

@@ -1,7 +1,7 @@
-using eLearningAppMVC.Helpers;
+﻿using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Helpers.Extensions;
 using eLearningAppMVC.Models;
-using eLearningAppMVC.ViewModels.Admin.Users;
+using eLearningAppMVC.ViewModels.Admin.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
@@ -19,12 +19,12 @@ public sealed class AdminUserService : IAdminUserService
     public AdminUserService(UserManager<AppUser> userManager) => _userManager = userManager;
 
     /// <inheritdoc />
-    public Task<PagedResult<AdminUserListItemViewModel>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
+    public Task<PagedResult<UserVM>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _userManager.Users.AsNoTracking()
             .OrderBy(user => user.Email)
             .ThenBy(user => user.Id)
-            .Select(user => new AdminUserListItemViewModel
+            .Select(user => new UserVM
             {
                 Id = user.Id,
                 FullName = user.FullName,
@@ -36,7 +36,7 @@ public sealed class AdminUserService : IAdminUserService
     }
 
     /// <inheritdoc />
-    public async Task<AdminUserDetailsViewModel?> GetDetailsAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<UserDetailVM?> GetDetailsAsync(string id, CancellationToken cancellationToken = default)
     {
         var user = await _userManager.Users.AsNoTracking()
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
@@ -46,7 +46,7 @@ public sealed class AdminUserService : IAdminUserService
         }
 
         var roles = await _userManager.GetRolesAsync(user);
-        return new AdminUserDetailsViewModel
+        return new UserDetailVM
         {
             Id = user.Id,
             FullName = user.FullName,

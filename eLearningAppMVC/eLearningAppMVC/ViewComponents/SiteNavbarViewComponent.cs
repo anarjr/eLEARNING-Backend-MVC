@@ -1,5 +1,5 @@
-using eLearningAppMVC.Data;
-using eLearningAppMVC.ViewModels.Shared;
+﻿using eLearningAppMVC.Data;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +20,6 @@ public sealed class SiteNavbarViewComponent : ViewComponent
     {
         var settings = await _dbContext.SiteSettings.AsNoTracking().OrderBy(item => item.Id)
             .FirstOrDefaultAsync(HttpContext.RequestAborted);
-        return View(new SiteChromeViewModel { Settings = settings });
+        return View(new SiteChromeVM { Settings = settings });
     }
 }

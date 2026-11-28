@@ -1,5 +1,5 @@
-using eLearningAppMVC.Models;
-using eLearningAppMVC.ViewModels.Admin.About;
+﻿using eLearningAppMVC.Models;
+using eLearningAppMVC.ViewModels.Admin.AboutSection;
 
 namespace eLearningAppMVC.Services.Interfaces;
 
@@ -15,5 +15,5 @@ public interface IAboutSectionService
     /// <param name="model">The submitted about section values.</param>
     /// <param name="cancellationToken">A token that can cancel the update.</param>
     /// <returns>Whether the about section and submitted feature identifiers are valid.</returns>
-    Task<bool> UpdateAsync(AboutEditViewModel model, CancellationToken cancellationToken = default);
+    Task<bool> UpdateAsync(AboutEditVM model, CancellationToken cancellationToken = default);
 }

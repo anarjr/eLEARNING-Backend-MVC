@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin;
+using eLearningAppMVC.ViewModels.Admin.SiteSetting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +31,7 @@ public sealed class SiteSettingController : Controller
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The edit form with errors or a redirect after saving.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(SiteSettingEditViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(SiteSettingEditVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
         var settings = new SiteSetting
@@ -45,7 +45,7 @@ public sealed class SiteSettingController : Controller
         return await _service.UpdateAsync(settings, cancellationToken) ? RedirectToAction(nameof(Edit)) : NotFound();
     }
 
-    private static SiteSettingEditViewModel ToViewModel(SiteSetting setting) => new()
+    private static SiteSettingEditVM ToViewModel(SiteSetting setting) => new()
     {
         Id = setting.Id, SiteName = setting.SiteName, Address = setting.Address, Phone = setting.Phone,
         Email = setting.Email, TwitterUrl = setting.TwitterUrl, FacebookUrl = setting.FacebookUrl,

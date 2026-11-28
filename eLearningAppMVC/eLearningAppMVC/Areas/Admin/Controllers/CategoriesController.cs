@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.Categories;
+using eLearningAppMVC.ViewModels.Admin.Category;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -56,7 +56,7 @@ public sealed class CategoriesController : Controller
     /// <summary>Displays the category creation form.</summary>
     /// <returns>The category creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new CreateCategoryViewModel());
+    public IActionResult Create() => View(new CategoryCreateVM());
 
     /// <summary>Validates and creates a category with its image.</summary>
     /// <param name="model">The submitted category values.</param>
@@ -64,7 +64,7 @@ public sealed class CategoriesController : Controller
     /// <returns>The category list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateCategoryViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(CategoryCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -94,7 +94,7 @@ public sealed class CategoriesController : Controller
     /// <returns>The category list, the form with errors, or a not-found response.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditCategoryViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, CategoryEditVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -154,7 +154,7 @@ public sealed class CategoriesController : Controller
         return View("Delete", category);
     }
 
-    private static EditCategoryViewModel ToEditViewModel(Category category) => new()
+    private static CategoryEditVM ToEditViewModel(Category category) => new()
     {
         Id = category.Id,
         Name = category.Name,

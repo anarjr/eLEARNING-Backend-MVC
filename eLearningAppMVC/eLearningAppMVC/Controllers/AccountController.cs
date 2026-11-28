@@ -1,5 +1,5 @@
-using eLearningAppMVC.Models;
-using eLearningAppMVC.ViewModels.Account;
+﻿using eLearningAppMVC.Models;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -39,7 +39,7 @@ public sealed class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        return View(new RegisterViewModel());
+        return View(new RegisterVM());
     }
 
     /// <summary>Creates a user account, assigns the User role, and signs the user in.</summary>
@@ -47,7 +47,7 @@ public sealed class AccountController : Controller
     /// <returns>The home page after successful registration, or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Register(RegisterViewModel model)
+    public async Task<IActionResult> Register(RegisterVM model)
     {
         if (!ModelState.IsValid)
         {
@@ -104,7 +104,7 @@ public sealed class AccountController : Controller
         }
 
         ViewData["ReturnUrl"] = returnUrl;
-        return View(new LoginViewModel());
+        return View(new LoginVM());
     }
 
     /// <summary>Authenticates a user using the submitted credentials.</summary>
@@ -113,7 +113,7 @@ public sealed class AccountController : Controller
     /// <returns>The requested local page after login, or the login page with an error.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
+    public async Task<IActionResult> Login(LoginVM model, string? returnUrl = null)
     {
         if (!ModelState.IsValid)
         {

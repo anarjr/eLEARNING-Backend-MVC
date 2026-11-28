@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.HeroSlides;
+using eLearningAppMVC.ViewModels.Admin.HeroSlide;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -53,7 +53,7 @@ public sealed class HeroSlidesController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        return View(new CreateHeroSlideViewModel());
+        return View(new HeroSlideCreateVM());
     }
 
     /// <summary>Validates and creates a hero slide.</summary>
@@ -62,7 +62,7 @@ public sealed class HeroSlidesController : Controller
     /// <returns>The slide list after creation or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateHeroSlideViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(HeroSlideCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -103,7 +103,7 @@ public sealed class HeroSlidesController : Controller
     /// <returns>The slide list after saving, the edit form with validation errors, or not found.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditHeroSlideViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, HeroSlideEditVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -155,9 +155,9 @@ public sealed class HeroSlidesController : Controller
         return deleted ? RedirectToAction(nameof(Index)) : NotFound();
     }
 
-    private static EditHeroSlideViewModel ToEditViewModel(HeroSlide slide)
+    private static HeroSlideEditVM ToEditViewModel(HeroSlide slide)
     {
-        return new EditHeroSlideViewModel
+        return new HeroSlideEditVM
         {
             Id = slide.Id,
             SubTitle = slide.SubTitle,

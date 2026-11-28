@@ -1,5 +1,5 @@
-using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Courses;
+﻿using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Mvc;
 
 namespace eLearningAppMVC.Controllers;
@@ -37,7 +37,7 @@ public sealed class CoursesController : Controller
 
         searchTerm = string.IsNullOrWhiteSpace(searchTerm) ? null : searchTerm.Trim();
         var courses = await _courseService.GetCatalogPageAsync(page, PageSize, categoryId, searchTerm, cancellationToken);
-        return View(new CourseCatalogViewModel
+        return View(new CoursesPageVM
         {
             Courses = courses,
             Categories = categories,

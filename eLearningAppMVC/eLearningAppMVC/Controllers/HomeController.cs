@@ -1,7 +1,7 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using eLearningAppMVC.Data;
 using eLearningAppMVC.Models;
-using eLearningAppMVC.ViewModels.Home;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,14 +21,14 @@ public sealed class HomeController : Controller
     /// <returns>The database-backed home page.</returns>
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        var model = new HomePageViewModel
+        var model = new HomePageVM
         {
             HeroSlides = await _dbContext.HeroSlides.AsNoTracking().OrderBy(slide => slide.Order).ThenBy(slide => slide.Id).ToListAsync(cancellationToken),
             Services = await _dbContext.Services.AsNoTracking().OrderBy(service => service.Order).ThenBy(service => service.Id).ToListAsync(cancellationToken),
             AboutSection = await _dbContext.AboutSections.AsNoTracking().Include(section => section.Features)
                 .OrderBy(section => section.Id).FirstOrDefaultAsync(cancellationToken),
             Categories = await _dbContext.Categories.AsNoTracking().OrderBy(category => category.Order).ThenBy(category => category.Id)
-                .Select(category => new HomeCategoryViewModel
+                .Select(category => new HomeCategoryVM
                 {
                     Id = category.Id,
                     Name = category.Name,

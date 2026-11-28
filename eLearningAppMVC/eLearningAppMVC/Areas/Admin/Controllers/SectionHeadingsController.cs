@@ -1,7 +1,7 @@
-using eLearningAppMVC.Helpers.Enums;
+﻿using eLearningAppMVC.Helpers.Enums;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.SectionHeadings;
+using eLearningAppMVC.ViewModels.Admin.SectionHeading;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -43,14 +43,14 @@ public sealed class SectionHeadingsController : Controller
     /// <summary>Displays the section heading creation form.</summary>
     /// <returns>The creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new SectionHeadingFormViewModel());
+    public IActionResult Create() => View(new SectionHeadingFormVM());
 
     /// <summary>Creates a section heading.</summary>
     /// <param name="model">The submitted section heading values.</param>
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The list or the form with validation errors.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(SectionHeadingFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(SectionHeadingFormVM model, CancellationToken cancellationToken)
     {
         ValidateSection(model.Section);
         if (!ModelState.IsValid) return View(model);
@@ -75,7 +75,7 @@ public sealed class SectionHeadingsController : Controller
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The list, an invalid form, or not found.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, SectionHeadingFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, SectionHeadingFormVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id) return BadRequest();
         ValidateSection(model.Section);
@@ -104,15 +104,15 @@ public sealed class SectionHeadingsController : Controller
 
     private void ValidateSection(SectionType section)
     {
-        if (!Enum.IsDefined(section)) ModelState.AddModelError(nameof(SectionHeadingFormViewModel.Section), "Select a valid section.");
+        if (!Enum.IsDefined(section)) ModelState.AddModelError(nameof(SectionHeadingFormVM.Section), "Select a valid section.");
     }
 
-    private static SectionHeading ToEntity(SectionHeadingFormViewModel model) => new()
+    private static SectionHeading ToEntity(SectionHeadingFormVM model) => new()
     {
         Id = model.Id, Section = model.Section, SmallTitle = model.SmallTitle.Trim(), Title = model.Title.Trim()
     };
 
-    private static SectionHeadingFormViewModel ToViewModel(SectionHeading heading) => new()
+    private static SectionHeadingFormVM ToViewModel(SectionHeading heading) => new()
     {
         Id = heading.Id, Section = heading.Section, SmallTitle = heading.SmallTitle, Title = heading.Title
     };

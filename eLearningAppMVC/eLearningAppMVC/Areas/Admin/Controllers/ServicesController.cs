@@ -1,5 +1,5 @@
-using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.Services;
+﻿using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.Admin.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -49,7 +49,7 @@ public sealed class ServicesController : Controller
     /// <summary>Displays the create service card form.</summary>
     /// <returns>The creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new ServiceFormViewModel());
+    public IActionResult Create() => View(new ServiceFormVM());
 
     /// <summary>Creates a service card after validation.</summary>
     /// <param name="model">The submitted service card values.</param>
@@ -57,7 +57,7 @@ public sealed class ServicesController : Controller
     /// <returns>The service list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(ServiceFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(ServiceFormVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -86,7 +86,7 @@ public sealed class ServicesController : Controller
     /// <returns>The service list, the form with validation errors, or not found.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, ServiceFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, ServiceFormVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -127,7 +127,7 @@ public sealed class ServicesController : Controller
             : NotFound();
     }
 
-    private static Models.Service ToEntity(ServiceFormViewModel model) => new()
+    private static Models.Service ToEntity(ServiceFormVM model) => new()
     {
         Id = model.Id,
         Icon = model.Icon,
@@ -136,7 +136,7 @@ public sealed class ServicesController : Controller
         Order = model.Order
     };
 
-    private static ServiceFormViewModel ToViewModel(Models.Service service) => new()
+    private static ServiceFormVM ToViewModel(Models.Service service) => new()
     {
         Id = service.Id,
         Icon = service.Icon,

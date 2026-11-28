@@ -1,7 +1,7 @@
-using eLearningAppMVC.Helpers;
+﻿using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.GalleryImages;
+using eLearningAppMVC.ViewModels.Admin.GalleryImage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -43,14 +43,14 @@ public sealed class GalleryImagesController : Controller
     /// <summary>Displays the gallery image creation form.</summary>
     /// <returns>The creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new CreateGalleryImageViewModel());
+    public IActionResult Create() => View(new GalleryImageCreateVM());
 
     /// <summary>Creates a gallery image.</summary>
     /// <param name="model">The submitted order and required image upload.</param>
     /// <param name="cancellationToken">A token that can cancel the upload.</param>
     /// <returns>The list or the form with validation errors.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateGalleryImageViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(GalleryImageCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
         if (model.Image is null) return BadRequest();
@@ -66,7 +66,7 @@ public sealed class GalleryImagesController : Controller
     public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
     {
         var image = await _service.GetByIdAsync(id, cancellationToken);
-        return image is null ? NotFound() : View(new EditGalleryImageViewModel
+        return image is null ? NotFound() : View(new GalleryImageEditVM
         {
             Id = image.Id, Order = image.Order, CurrentImageUrl = image.ImageUrl
         });
@@ -78,7 +78,7 @@ public sealed class GalleryImagesController : Controller
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>The list, an invalid form, or not found.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditGalleryImageViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, GalleryImageEditVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id) return BadRequest();
         if (!ModelState.IsValid) return View(model);

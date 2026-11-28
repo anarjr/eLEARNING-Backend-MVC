@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.Courses;
+using eLearningAppMVC.ViewModels.Admin.Course;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -55,7 +55,7 @@ public sealed class CoursesController : Controller
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
         await PopulateLookupsAsync(null, null, cancellationToken);
-        return View(new CourseFormViewModel());
+        return View(new CourseFormVM());
     }
 
     /// <summary>Validates and creates a course with its required image.</summary>
@@ -64,7 +64,7 @@ public sealed class CoursesController : Controller
     /// <returns>The course list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CourseFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(CourseFormVM model, CancellationToken cancellationToken)
     {
         await ValidateLookupsAsync(model, cancellationToken);
         if (model.Image is null)
@@ -107,7 +107,7 @@ public sealed class CoursesController : Controller
     /// <returns>The course list, the form with errors, or a not-found response.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, CourseFormViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, CourseFormVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -159,7 +159,7 @@ public sealed class CoursesController : Controller
         ViewBag.Instructors = new SelectList(instructors, nameof(Instructor.Id), nameof(Instructor.FullName), selectedInstructorId);
     }
 
-    private async Task ValidateLookupsAsync(CourseFormViewModel model, CancellationToken cancellationToken)
+    private async Task ValidateLookupsAsync(CourseFormVM model, CancellationToken cancellationToken)
     {
         var categories = await _courseService.GetCategoriesAsync(cancellationToken);
         if (!categories.Any(category => category.Id == model.CategoryId))
@@ -174,7 +174,7 @@ public sealed class CoursesController : Controller
         }
     }
 
-    private static Course ToEntity(CourseFormViewModel model) => new()
+    private static Course ToEntity(CourseFormVM model) => new()
     {
         Id = model.Id,
         Title = model.Title.Trim(),
@@ -187,7 +187,7 @@ public sealed class CoursesController : Controller
         InstructorId = model.InstructorId
     };
 
-    private static CourseFormViewModel ToViewModel(Course course) => new()
+    private static CourseFormVM ToViewModel(Course course) => new()
     {
         Id = course.Id,
         Title = course.Title,

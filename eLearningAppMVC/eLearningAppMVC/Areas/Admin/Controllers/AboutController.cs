@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.About;
+using eLearningAppMVC.ViewModels.Admin.AboutSection;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,7 +36,7 @@ public sealed class AboutController : Controller
     /// <returns>The edit page with validation errors or a redirect after saving.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(AboutEditViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(AboutEditVM model, CancellationToken cancellationToken)
     {
         for (var index = 0; index < model.Features.Count; index++)
         {
@@ -61,9 +61,9 @@ public sealed class AboutController : Controller
         return RedirectToAction(nameof(Edit));
     }
 
-    private static AboutEditViewModel ToViewModel(AboutSection section)
+    private static AboutEditVM ToViewModel(AboutSection section)
     {
-        return new AboutEditViewModel
+        return new AboutEditVM
         {
             Id = section.Id,
             SectionTitle = section.SectionTitle,
@@ -73,7 +73,7 @@ public sealed class AboutController : Controller
             CurrentImageUrl = section.ImageUrl,
             ButtonText = section.ButtonText,
             ButtonLink = section.ButtonLink,
-            Features = section.Features.Select(feature => new AboutFeatureItemViewModel
+            Features = section.Features.Select(feature => new AboutFeatureVM
             {
                 Id = feature.Id,
                 Text = feature.Text,

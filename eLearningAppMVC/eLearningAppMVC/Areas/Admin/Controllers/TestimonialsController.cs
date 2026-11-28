@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.Testimonials;
+using eLearningAppMVC.ViewModels.Admin.Testimonial;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -50,7 +50,7 @@ public sealed class TestimonialsController : Controller
     /// <summary>Displays the testimonial creation form.</summary>
     /// <returns>The creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new CreateTestimonialViewModel());
+    public IActionResult Create() => View(new TestimonialCreateVM());
 
     /// <summary>Creates a testimonial after validating its fields and image upload.</summary>
     /// <param name="model">The submitted testimonial values.</param>
@@ -58,7 +58,7 @@ public sealed class TestimonialsController : Controller
     /// <returns>The testimonial list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateTestimonialViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(TestimonialCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -94,7 +94,7 @@ public sealed class TestimonialsController : Controller
     /// <returns>The testimonial list, the form with errors, or not found.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditTestimonialViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, TestimonialEditVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -143,7 +143,7 @@ public sealed class TestimonialsController : Controller
             : NotFound();
     }
 
-    private static EditTestimonialViewModel ToEditViewModel(Testimonial testimonial) => new()
+    private static TestimonialEditVM ToEditViewModel(Testimonial testimonial) => new()
     {
         Id = testimonial.Id,
         ClientName = testimonial.ClientName,

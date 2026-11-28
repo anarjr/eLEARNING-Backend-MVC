@@ -1,4 +1,4 @@
-@model eLearningAppMVC.ViewModels.Admin.SectionHeadings.SectionHeadingFormViewModel
+﻿@model eLearningAppMVC.ViewModels.Admin.SectionHeading.SectionHeadingFormVM
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input asp-for="Id" type="hidden" />
 <div class="mb-3"><label asp-for="Section" class="form-label"></label><select asp-for="Section" asp-items="Html.GetEnumSelectList<eLearningAppMVC.Helpers.Enums.SectionType>()" class="form-select"></select><span asp-validation-for="Section" class="text-danger"></span></div>

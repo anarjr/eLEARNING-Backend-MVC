@@ -1,6 +1,6 @@
-using eLearningAppMVC.Data;
+﻿using eLearningAppMVC.Data;
 using eLearningAppMVC.Models;
-using eLearningAppMVC.ViewModels.Admin.About;
+using eLearningAppMVC.ViewModels.Admin.AboutSection;
 using Microsoft.EntityFrameworkCore;
 using eLearningAppMVC.Services.Interfaces;
 
@@ -37,7 +37,7 @@ public sealed class AboutSectionService : IAboutSectionService
     /// <param name="model">The submitted about section values.</param>
     /// <param name="cancellationToken">A token that can cancel the update.</param>
     /// <returns>Whether the about section and submitted feature identifiers are valid.</returns>
-    public async Task<bool> UpdateAsync(AboutEditViewModel model, CancellationToken cancellationToken = default)
+    public async Task<bool> UpdateAsync(AboutEditVM model, CancellationToken cancellationToken = default)
     {
         var section = await _dbContext.AboutSections
             .Include(item => item.Features)

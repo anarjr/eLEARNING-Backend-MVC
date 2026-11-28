@@ -1,6 +1,6 @@
-using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Models;
 using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Admin.Instructors;
+using eLearningAppMVC.ViewModels.Admin.Instructor;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -56,7 +56,7 @@ public sealed class InstructorsController : Controller
     /// <summary>Displays the instructor creation form.</summary>
     /// <returns>The instructor creation form.</returns>
     [HttpGet]
-    public IActionResult Create() => View(new CreateInstructorViewModel());
+    public IActionResult Create() => View(new InstructorCreateVM());
 
     /// <summary>Validates and creates an instructor with their image.</summary>
     /// <param name="model">The submitted instructor values.</param>
@@ -64,7 +64,7 @@ public sealed class InstructorsController : Controller
     /// <returns>The instructor list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateInstructorViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(InstructorCreateVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -102,7 +102,7 @@ public sealed class InstructorsController : Controller
     /// <returns>The instructor list, the form with validation errors, or not found.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditInstructorViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit(int id, InstructorEditVM model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
         {
@@ -170,7 +170,7 @@ public sealed class InstructorsController : Controller
         return View("Delete", instructor);
     }
 
-    private static EditInstructorViewModel ToEditViewModel(Instructor instructor) => new()
+    private static InstructorEditVM ToEditViewModel(Instructor instructor) => new()
     {
         Id = instructor.Id,
         FullName = instructor.FullName,

@@ -1,4 +1,4 @@
-using eLearningAppMVC.Data;
+﻿using eLearningAppMVC.Data;
 using eLearningAppMVC.ViewModels.Admin;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +25,7 @@ public sealed class DashboardController : Controller
     /// <returns>The administrator dashboard.</returns>
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        var model = new DashboardViewModel
+        var model = new DashboardVM
         {
             HeroSlideCount = await _dbContext.HeroSlides.CountAsync(cancellationToken),
             ServiceCount = await _dbContext.Services.CountAsync(cancellationToken),

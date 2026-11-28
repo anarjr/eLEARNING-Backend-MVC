@@ -1,6 +1,6 @@
-using eLearningAppMVC.Data;
+﻿using eLearningAppMVC.Data;
 using eLearningAppMVC.Helpers.Enums;
-using eLearningAppMVC.ViewModels.Shared;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,7 +28,7 @@ public sealed class SiteChromeViewComponent : ViewComponent
         var galleryImages = await _dbContext.GalleryImages.AsNoTracking().OrderBy(image => image.Order).ThenBy(image => image.Id)
             .Take(6).ToListAsync(cancellationToken);
 
-        return View(new SiteChromeViewModel
+        return View(new SiteChromeVM
         {
             Settings = settings,
             QuickLinks = quickLinks,

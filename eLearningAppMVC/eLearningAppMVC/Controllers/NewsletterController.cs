@@ -1,5 +1,5 @@
-using eLearningAppMVC.Services.Interfaces;
-using eLearningAppMVC.ViewModels.Newsletter;
+﻿using eLearningAppMVC.Services.Interfaces;
+using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,7 +21,7 @@ public sealed class NewsletterController : Controller
     /// <param name="cancellationToken">A token that can cancel the database operation.</param>
     /// <returns>A local redirect with a user-visible result message.</returns>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Subscribe(SubscribeViewModel model, string? returnUrl, CancellationToken cancellationToken)
+    public async Task<IActionResult> Subscribe(NewsletterVM model, string? returnUrl, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
