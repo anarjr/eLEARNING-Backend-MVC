@@ -1,4 +1,5 @@
 using eLearningAppMVC.Data;
+using eLearningAppMVC.Helpers.Enums;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.Services;
 using eLearningAppMVC.Services.Interfaces;
@@ -62,9 +63,6 @@ await SeedIdentityAsync(app.Services, app.Configuration);
 
 app.Run();
 
-/// <summary>Creates the application roles and configured administrator if they do not exist.</summary>
-/// <param name="services">The application's dependency injection provider.</param>
-/// <param name="configuration">The application's configuration values.</param>
 static async Task SeedIdentityAsync(IServiceProvider services, IConfiguration configuration)
 {
     var adminEmail = configuration["AdminAccount:Email"];
@@ -80,7 +78,7 @@ static async Task SeedIdentityAsync(IServiceProvider services, IConfiguration co
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
 
-    foreach (var roleName in new[] { "Admin", "User" })
+    foreach (var roleName in Enum.GetNames<Roles>())
     {
         if (!await roleManager.RoleExistsAsync(roleName))
         {
@@ -112,13 +110,15 @@ static async Task SeedIdentityAsync(IServiceProvider services, IConfiguration co
         }
     }
 
-    if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
+    foreach (var roleName in new[] { Roles.Admin.ToString(), Roles.SuperAdmin.ToString() })
     {
-        var roleAssignmentResult = await userManager.AddToRoleAsync(adminUser, "Admin");
+        if (await userManager.IsInRoleAsync(adminUser, roleName)) continue;
+
+        var roleAssignmentResult = await userManager.AddToRoleAsync(adminUser, roleName);
         if (!roleAssignmentResult.Succeeded)
         {
             var errors = string.Join("; ", roleAssignmentResult.Errors.Select(error => error.Description));
-            throw new InvalidOperationException($"Failed to assign the Admin role to '{adminEmail}': {errors}");
+            throw new InvalidOperationException($"Failed to assign the {roleName} role to '{adminEmail}': {errors}");
         }
     }
 }

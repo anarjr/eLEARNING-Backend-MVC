@@ -1,4 +1,5 @@
-﻿using eLearningAppMVC.Models;
+﻿using eLearningAppMVC.Helpers.Enums;
+using eLearningAppMVC.Models;
 using eLearningAppMVC.ViewModels.UI;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -6,19 +7,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace eLearningAppMVC.Controllers;
 
-/// <summary>Provides account registration, login, and logout actions.</summary>
 [AllowAnonymous]
 public sealed class AccountController : Controller
 {
-    private const string UserRole = "User";
+    private static readonly string MemberRole = Roles.Member.ToString();
     private readonly UserManager<AppUser> _userManager;
     private readonly SignInManager<AppUser> _signInManager;
     private readonly RoleManager<IdentityRole> _roleManager;
 
-    /// <summary>Initializes the account controller with ASP.NET Core Identity services.</summary>
-    /// <param name="userManager">The user manager.</param>
-    /// <param name="signInManager">The sign-in manager.</param>
-    /// <param name="roleManager">The role manager.</param>
     public AccountController(
         UserManager<AppUser> userManager,
         SignInManager<AppUser> signInManager,
@@ -29,8 +25,6 @@ public sealed class AccountController : Controller
         _roleManager = roleManager;
     }
 
-    /// <summary>Displays the registration form.</summary>
-    /// <returns>The registration page or the home page for an authenticated user.</returns>
     [HttpGet]
     public IActionResult Register()
     {
@@ -42,9 +36,6 @@ public sealed class AccountController : Controller
         return View(new RegisterVM());
     }
 
-    /// <summary>Creates a user account, assigns the User role, and signs the user in.</summary>
-    /// <param name="model">The submitted registration values.</param>
-    /// <returns>The home page after successful registration, or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterVM model)
@@ -54,7 +45,7 @@ public sealed class AccountController : Controller
             return View(model);
         }
 
-        if (!await _roleManager.RoleExistsAsync(UserRole))
+        if (!await _roleManager.RoleExistsAsync(MemberRole))
         {
             ModelState.AddModelError(string.Empty, "Registration is temporarily unavailable. Please try again later.");
             return View(model);
@@ -74,7 +65,7 @@ public sealed class AccountController : Controller
             return View(model);
         }
 
-        var roleResult = await _userManager.AddToRoleAsync(user, UserRole);
+        var roleResult = await _userManager.AddToRoleAsync(user, MemberRole);
         if (!roleResult.Succeeded)
         {
             var deleteResult = await _userManager.DeleteAsync(user);
@@ -92,9 +83,6 @@ public sealed class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    /// <summary>Displays the login form.</summary>
-    /// <param name="returnUrl">An optional local destination to open after login.</param>
-    /// <returns>The login page or the requested local destination for an authenticated user.</returns>
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
     {
@@ -107,10 +95,6 @@ public sealed class AccountController : Controller
         return View(new LoginVM());
     }
 
-    /// <summary>Authenticates a user using the submitted credentials.</summary>
-    /// <param name="model">The submitted login values.</param>
-    /// <param name="returnUrl">An optional local destination to open after login.</param>
-    /// <returns>The requested local page after login, or the login page with an error.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginVM model, string? returnUrl = null)
@@ -132,21 +116,13 @@ public sealed class AccountController : Controller
             return RedirectToLocal(returnUrl);
         }
 
-        if (result.IsLockedOut)
-        {
-            ModelState.AddModelError(string.Empty, "This account is temporarily locked. Please try again later.");
-        }
-        else
-        {
-            ModelState.AddModelError(string.Empty, "Invalid email or password.");
-        }
-
+        ModelState.AddModelError(string.Empty, result.IsLockedOut
+            ? "This account is temporarily locked. Please try again later."
+            : "Invalid email or password.");
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
     }
 
-    /// <summary>Signs out the current user.</summary>
-    /// <returns>The public home page after signing out.</returns>
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -156,8 +132,6 @@ public sealed class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    /// <summary>Adds Identity operation errors to the model state.</summary>
-    /// <param name="result">The failed Identity operation result.</param>
     private void AddIdentityErrors(IdentityResult result)
     {
         foreach (var error in result.Errors)
@@ -166,9 +140,6 @@ public sealed class AccountController : Controller
         }
     }
 
-    /// <summary>Redirects only to a local URL and otherwise returns to the home page.</summary>
-    /// <param name="returnUrl">The untrusted requested return URL.</param>
-    /// <returns>A local redirect result.</returns>
     private IActionResult RedirectToLocal(string? returnUrl)
     {
         return !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)

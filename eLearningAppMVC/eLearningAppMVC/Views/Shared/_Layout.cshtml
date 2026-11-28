@@ -29,13 +29,13 @@
         </div>
     </div>
 
-    @await Component.InvokeAsync("SiteNavbar")
+    @await Component.InvokeAsync("Header")
 
     <main role="main">
         @RenderBody()
     </main>
 
-    @await Component.InvokeAsync("SiteChrome")
+    @await Component.InvokeAsync("Footer")
 
     <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
 

@@ -1,5 +1,4 @@
-﻿@model eLearningAppMVC.ViewModels.UI.SiteChromeVM
-@using eLearningAppMVC.Helpers.Enums
+@model eLearningAppMVC.ViewModels.UI.FooterVM
 @{
     var settings = Model.Settings;
     var siteName = settings?.SiteName ?? "eLEARNING";
@@ -12,7 +11,7 @@
                 <h4 class="text-white mb-3">Quick Links</h4>
                 @foreach (var link in Model.QuickLinks)
                 {
-                    if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(link.Url))
+                    if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(link.Url))
                     {
                         <a class="btn btn-link" href="@link.Url">@link.Title</a>
                     }
@@ -30,10 +29,10 @@
                     <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>@settings.Phone</p>
                     <p class="mb-2"><i class="fa fa-envelope me-3"></i>@settings.Email</p>
                     <div class="d-flex pt-2">
-                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.TwitterUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.TwitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a> }
-                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.FacebookUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.FacebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> }
-                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.YouTubeUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.YouTubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a> }
-                        @if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(settings.LinkedInUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.LinkedInUrl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(settings.TwitterUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.TwitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(settings.FacebookUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.FacebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(settings.YouTubeUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.YouTubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a> }
+                        @if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(settings.LinkedInUrl)) { <a class="btn btn-outline-light btn-social" href="@settings.LinkedInUrl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a> }
                     </div>
                 }
             </div>
@@ -71,7 +70,7 @@
             <div class="col-md-6 text-center text-md-end"><div class="footer-menu">
                 @foreach (var link in Model.BottomLinks)
                 {
-                    if (eLearningAppMVC.ViewComponents.SiteChromeViewComponent.IsSafeLink(link.Url)) { <a href="@link.Url">@link.Title</a> }
+                    if (eLearningAppMVC.ViewComponents.Footer.FooterViewComponent.IsSafeLink(link.Url)) { <a href="@link.Url">@link.Title</a> }
                     else { <span class="d-inline-block px-2">@link.Title</span> }
                 }
             </div></div>

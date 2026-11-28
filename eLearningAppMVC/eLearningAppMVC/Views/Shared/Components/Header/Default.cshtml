@@ -1,6 +1,6 @@
-﻿@model eLearningAppMVC.ViewModels.UI.SiteChromeVM
+@model eLearningAppMVC.Models.SiteSetting
 @{
-    var siteName = Model.Settings?.SiteName ?? "eLEARNING";
+    var siteName = Model?.SiteName ?? "eLEARNING";
 }
 <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
     <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
@@ -27,7 +27,7 @@
         @if (User.Identity?.IsAuthenticated == true)
         {
             <div class="d-flex align-items-center gap-2 px-4 px-lg-0">
-                @if (User.IsInRole("Admin"))
+                @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
                 {
                     <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-primary">Admin</a>
                 }
