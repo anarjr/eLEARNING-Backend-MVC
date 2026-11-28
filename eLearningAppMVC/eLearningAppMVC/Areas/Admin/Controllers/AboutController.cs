@@ -8,7 +8,7 @@ namespace eLearningAppMVC.Areas.Admin.Controllers;
 
 /// <summary>Manages the single about section and its feature list.</summary>
 [Area("Admin")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class AboutController : Controller
 {
     private readonly IAboutSectionService _aboutSectionService;
@@ -20,10 +20,15 @@ public sealed class AboutController : Controller
         _aboutSectionService = aboutSectionService;
     }
 
+    [HttpGet]
+    [Authorize(Roles = "Admin,SuperAdmin")]
+    public IActionResult Index() => RedirectToAction(nameof(Edit));
+
     /// <summary>Displays the current about section and its features for editing.</summary>
     /// <param name="cancellationToken">A token that can cancel the database query.</param>
     /// <returns>The edit page or a not-found response.</returns>
     [HttpGet]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Edit(CancellationToken cancellationToken)
     {
         var section = await _aboutSectionService.GetAsync(cancellationToken);
@@ -36,6 +41,7 @@ public sealed class AboutController : Controller
     /// <returns>The edit page with validation errors or a redirect after saving.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Edit(AboutEditVM model, CancellationToken cancellationToken)
     {
         for (var index = 0; index < model.Features.Count; index++)
@@ -52,13 +58,21 @@ public sealed class AboutController : Controller
             return View(model);
         }
 
-        var updated = await _aboutSectionService.UpdateAsync(model, cancellationToken);
-        if (!updated)
+        try
         {
-            return NotFound();
-        }
+            var updated = await _aboutSectionService.UpdateAsync(model, cancellationToken);
+            if (!updated)
+            {
+                return NotFound();
+            }
 
-        return RedirectToAction(nameof(Edit));
+            return RedirectToAction(nameof(Edit));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return View(model);
+        }
     }
 
     private static AboutEditVM ToViewModel(AboutSection section)

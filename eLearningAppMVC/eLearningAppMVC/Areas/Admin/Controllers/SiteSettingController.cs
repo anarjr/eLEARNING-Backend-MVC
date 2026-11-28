@@ -8,7 +8,7 @@ namespace eLearningAppMVC.Areas.Admin.Controllers;
 
 /// <summary>Edits the single site's branding and footer settings.</summary>
 [Area("Admin")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class SiteSettingController : Controller
 {
     private readonly ISiteSettingService _service;
@@ -16,10 +16,15 @@ public sealed class SiteSettingController : Controller
     /// <param name="service">The site settings service.</param>
     public SiteSettingController(ISiteSettingService service) => _service = service;
 
+    [HttpGet]
+    [Authorize(Roles = "Admin,SuperAdmin")]
+    public IActionResult Index() => RedirectToAction(nameof(Edit));
+
     /// <summary>Displays the current site settings.</summary>
     /// <param name="cancellationToken">A token that can cancel the database query.</param>
     /// <returns>The edit page or not found if settings have not been seeded.</returns>
     [HttpGet]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Edit(CancellationToken cancellationToken)
     {
         var settings = await _service.GetAsync(cancellationToken);
@@ -31,6 +36,7 @@ public sealed class SiteSettingController : Controller
     /// <param name="cancellationToken">A token that can cancel the save.</param>
     /// <returns>The edit form with errors or a redirect after saving.</returns>
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Edit(SiteSettingEditVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
@@ -42,7 +48,15 @@ public sealed class SiteSettingController : Controller
             LinkedInUrl = Clean(model.LinkedInUrl), NewsletterText = model.NewsletterText.Trim(),
             CopyrightText = model.CopyrightText.Trim()
         };
-        return await _service.UpdateAsync(settings, cancellationToken) ? RedirectToAction(nameof(Edit)) : NotFound();
+        try
+        {
+            return await _service.UpdateAsync(settings, cancellationToken) ? RedirectToAction(nameof(Edit)) : NotFound();
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return View(model);
+        }
     }
 
     private static SiteSettingEditVM ToViewModel(SiteSetting setting) => new()
