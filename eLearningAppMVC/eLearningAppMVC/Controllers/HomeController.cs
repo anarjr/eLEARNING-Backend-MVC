@@ -36,7 +36,7 @@ public sealed class HomeController : Controller
                     CourseCount = category.Courses.Count
                 }).ToListAsync(cancellationToken),
             Courses = await _dbContext.Courses.AsNoTracking().Include(course => course.Category).Include(course => course.Instructor)
-                .OrderByDescending(course => course.CreatedAt).ThenBy(course => course.Id).Take(6).ToListAsync(cancellationToken),
+                .OrderByDescending(course => course.CreateDate).ThenBy(course => course.Id).Take(6).ToListAsync(cancellationToken),
             Instructors = await _dbContext.Instructors.AsNoTracking().OrderBy(instructor => instructor.Id).Take(4).ToListAsync(cancellationToken),
             Testimonials = await _dbContext.Testimonials.AsNoTracking().OrderBy(testimonial => testimonial.Id).ToListAsync(cancellationToken),
             SectionHeadings = await _dbContext.SectionHeadings.AsNoTracking().OrderBy(heading => heading.Section).ThenBy(heading => heading.Id).ToListAsync(cancellationToken)

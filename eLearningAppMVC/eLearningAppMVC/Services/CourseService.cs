@@ -32,7 +32,7 @@ public sealed class CourseService : ICourseService
         return _dbContext.Courses.AsNoTracking()
             .Include(course => course.Category)
             .Include(course => course.Instructor)
-            .OrderByDescending(course => course.CreatedAt)
+            .OrderByDescending(course => course.CreateDate)
             .ThenBy(course => course.Id)
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }

@@ -1,5 +1,5 @@
 @model eLearningAppMVC.Models.Subscriber
 @{ ViewData["Title"] = "Subscriber Details"; }
 <h2 class="mb-4">Subscriber Details</h2>
-<dl class="row card card-body"><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Subscribed (UTC)</dt><dd class="col-sm-9">@Model.SubscribedAt.ToString("yyyy-MM-dd HH:mm:ss")</dd></dl>
+<dl class="row card card-body"><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Subscribed</dt><dd class="col-sm-9">@Model.CreateDate.ToString("yyyy-MM-dd HH:mm:ss")</dd></dl>
 <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a> <a asp-action="Index" class="btn btn-outline-secondary">Back</a>

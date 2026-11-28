@@ -19,7 +19,7 @@ public sealed class SubscriberService : ISubscriberService
     public Task<PagedResult<Subscriber>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _dbContext.Subscribers.AsNoTracking()
-            .OrderByDescending(subscriber => subscriber.SubscribedAt)
+            .OrderByDescending(subscriber => subscriber.CreateDate)
             .ThenBy(subscriber => subscriber.Id)
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
