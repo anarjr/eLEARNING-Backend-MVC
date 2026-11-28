@@ -1,7 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines persistence operations for home page service cards.</summary>
 public interface IServiceCardService

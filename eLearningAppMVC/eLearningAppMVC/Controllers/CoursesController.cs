@@ -1,4 +1,4 @@
-using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Courses;
 using Microsoft.AspNetCore.Mvc;
 

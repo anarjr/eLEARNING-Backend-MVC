@@ -1,5 +1,5 @@
 using eLearningAppMVC.Models;
-using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Admin.HeroSlides;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

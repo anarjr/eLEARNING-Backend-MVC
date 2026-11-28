@@ -2,6 +2,7 @@ using eLearningAppMVC.Data;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.ViewModels.Admin.About;
 using Microsoft.EntityFrameworkCore;
+using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 

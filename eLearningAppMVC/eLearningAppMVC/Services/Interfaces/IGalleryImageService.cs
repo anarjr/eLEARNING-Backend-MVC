@@ -2,7 +2,7 @@ using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines persistence and image operations for footer gallery images.</summary>
 public interface IGalleryImageService

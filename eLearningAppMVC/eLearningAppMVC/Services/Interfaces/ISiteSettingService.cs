@@ -1,6 +1,6 @@
 using eLearningAppMVC.Models;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines operations for the single site settings record.</summary>
 public interface ISiteSettingService

@@ -2,7 +2,7 @@ using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines persistence operations for administrator-managed hero slides.</summary>
 public interface IHeroSlideService

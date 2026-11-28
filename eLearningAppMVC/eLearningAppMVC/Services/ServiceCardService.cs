@@ -2,6 +2,7 @@ using eLearningAppMVC.Data;
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Helpers.Extensions;
 using Microsoft.EntityFrameworkCore;
+using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 

@@ -1,7 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines administrative operations for newsletter subscribers.</summary>
 public interface ISubscriberService

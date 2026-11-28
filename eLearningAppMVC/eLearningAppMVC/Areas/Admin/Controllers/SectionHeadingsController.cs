@@ -1,6 +1,6 @@
 using eLearningAppMVC.Helpers.Enums;
 using eLearningAppMVC.Models;
-using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Admin.SectionHeadings;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

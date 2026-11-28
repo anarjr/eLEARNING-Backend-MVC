@@ -1,6 +1,6 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
-using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Admin.GalleryImages;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

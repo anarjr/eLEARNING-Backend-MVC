@@ -1,4 +1,4 @@
-using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Admin.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

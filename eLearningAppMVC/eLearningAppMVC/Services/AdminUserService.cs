@@ -4,6 +4,7 @@ using eLearningAppMVC.Models;
 using eLearningAppMVC.ViewModels.Admin.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 

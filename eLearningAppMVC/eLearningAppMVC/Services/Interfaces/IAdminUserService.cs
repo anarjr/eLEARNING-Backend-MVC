@@ -1,7 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.ViewModels.Admin.Users;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines administrative read and delete operations for application users.</summary>
 public interface IAdminUserService

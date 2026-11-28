@@ -2,7 +2,7 @@ using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 using Microsoft.AspNetCore.Http;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines course persistence, related lookup, and image operations.</summary>
 public interface ICourseService

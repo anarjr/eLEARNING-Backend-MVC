@@ -1,6 +1,7 @@
 using eLearningAppMVC.Data;
 using eLearningAppMVC.Models;
 using eLearningAppMVC.Services;
+using eLearningAppMVC.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

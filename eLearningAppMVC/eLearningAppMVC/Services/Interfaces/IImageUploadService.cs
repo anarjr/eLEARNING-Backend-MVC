@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines operations for storing and deleting uploaded images.</summary>
 public interface IImageUploadService

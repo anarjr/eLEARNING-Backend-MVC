@@ -1,7 +1,7 @@
 using eLearningAppMVC.Helpers;
 using eLearningAppMVC.Models;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines persistence operations for footer links.</summary>
 public interface IFooterLinkService

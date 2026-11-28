@@ -1,7 +1,7 @@
 using eLearningAppMVC.Models;
 using eLearningAppMVC.ViewModels.Admin.About;
 
-namespace eLearningAppMVC.Services;
+namespace eLearningAppMVC.Services.Interfaces;
 
 /// <summary>Defines operations for editing the about section and its features.</summary>
 public interface IAboutSectionService
