@@ -9,7 +9,14 @@
 <div class="card shadow-sm border-0"><div class="card-body p-4">
     <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
         <input asp-for="Id" type="hidden"><input asp-for="CurrentImageUrl" type="hidden">
-        <partial name="_Form" model="Model" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control"><span asp-validation-for="FullName" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Designation" class="form-label"></label><input asp-for="Designation" class="form-control"><span asp-validation-for="Designation" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="FacebookUrl" class="form-label"></label><input asp-for="FacebookUrl" class="form-control" type="url" placeholder="https://facebook.com/..."><span asp-validation-for="FacebookUrl" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="TwitterUrl" class="form-label">X / Twitter URL</label><input asp-for="TwitterUrl" class="form-control" type="url" placeholder="https://x.com/..."><span asp-validation-for="TwitterUrl" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="InstagramUrl" class="form-label"></label><input asp-for="InstagramUrl" class="form-control" type="url" placeholder="https://instagram.com/..."><span asp-validation-for="InstagramUrl" class="text-danger"></span></div>
+        </div>
         <div class="row g-3 mt-1">
             <div class="col-md-6"><label asp-for="Image" class="form-label">Replace image (optional; .jpg, .jpeg, .png, .webp; max 2 MB)</label><input asp-for="Image" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp"><span asp-validation-for="Image" class="text-danger"></span></div>
             <div class="col-md-6"><div class="text-muted small mb-2">Current image</div><img src="@imageUrl" alt="@Model.FullName" class="rounded" style="max-width: 180px; max-height: 180px; object-fit: cover;"></div>

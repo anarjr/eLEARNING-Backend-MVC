@@ -1,5 +1,4 @@
-﻿using eLearningAppMVC.Models;
-using eLearningAppMVC.Services.Interfaces;
+﻿using eLearningAppMVC.Services.Interfaces;
 using eLearningAppMVC.ViewModels.Admin.SiteSetting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -40,17 +39,10 @@ public sealed class SiteSettingController : Controller
     public async Task<IActionResult> Edit(SiteSettingEditVM model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return View(model);
-        var settings = new SiteSetting
-        {
-            Id = model.Id, SiteName = model.SiteName.Trim(), Address = model.Address.Trim(),
-            Phone = model.Phone.Trim(), Email = model.Email.Trim(), TwitterUrl = Clean(model.TwitterUrl),
-            FacebookUrl = Clean(model.FacebookUrl), YouTubeUrl = Clean(model.YouTubeUrl),
-            LinkedInUrl = Clean(model.LinkedInUrl), NewsletterText = model.NewsletterText.Trim(),
-            CopyrightText = model.CopyrightText.Trim()
-        };
         try
         {
-            return await _service.UpdateAsync(settings, cancellationToken) ? RedirectToAction(nameof(Edit)) : NotFound();
+            await _service.EditAsync(model, cancellationToken);
+            return RedirectToAction(nameof(Edit));
         }
         catch (Exception ex)
         {
@@ -59,13 +51,18 @@ public sealed class SiteSettingController : Controller
         }
     }
 
-    private static SiteSettingEditVM ToViewModel(SiteSetting setting) => new()
+    private static SiteSettingEditVM ToViewModel(Models.SiteSetting setting) => new()
     {
-        Id = setting.Id, SiteName = setting.SiteName, Address = setting.Address, Phone = setting.Phone,
-        Email = setting.Email, TwitterUrl = setting.TwitterUrl, FacebookUrl = setting.FacebookUrl,
-        YouTubeUrl = setting.YouTubeUrl, LinkedInUrl = setting.LinkedInUrl,
-        NewsletterText = setting.NewsletterText, CopyrightText = setting.CopyrightText
+        Id = setting.Id,
+        SiteName = setting.SiteName,
+        Address = setting.Address,
+        Phone = setting.Phone,
+        Email = setting.Email,
+        TwitterUrl = setting.TwitterUrl,
+        FacebookUrl = setting.FacebookUrl,
+        YouTubeUrl = setting.YouTubeUrl,
+        LinkedInUrl = setting.LinkedInUrl,
+        NewsletterText = setting.NewsletterText,
+        CopyrightText = setting.CopyrightText
     };
-
-    private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

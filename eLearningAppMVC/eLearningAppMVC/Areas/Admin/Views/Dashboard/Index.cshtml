@@ -4,20 +4,20 @@
     ViewData["Title"] = "Dashboard";
     var cards = new (string Title, int Count, string Icon, string Controller, string Action)[]
     {
-        ("Hero Slides", Model.HeroSlideCount, "fa-images", "HeroSlides", "Index"),
-        ("Services", Model.ServiceCount, "fa-concierge-bell", "Services", "Index"),
+        ("Hero Slides", Model.HeroSlideCount, "fa-images", "HeroSlide", "Index"),
+        ("Services", Model.ServiceCount, "fa-concierge-bell", "Service", "Index"),
         ("About Sections", Model.AboutSectionCount, "fa-info-circle", "About", "Edit"),
         ("About Features", Model.AboutFeatureCount, "fa-list-ul", "About", "Edit"),
-        ("Categories", Model.CategoryCount, "fa-list", "Categories", "Index"),
-        ("Instructors", Model.InstructorCount, "fa-chalkboard-teacher", "Instructors", "Index"),
-        ("Courses", Model.CourseCount, "fa-book-open", "Courses", "Index"),
-        ("Testimonials", Model.TestimonialCount, "fa-comment-dots", "Testimonials", "Index"),
+        ("Categories", Model.CategoryCount, "fa-list", "Category", "Index"),
+        ("Instructors", Model.InstructorCount, "fa-chalkboard-teacher", "Instructor", "Index"),
+        ("Courses", Model.CourseCount, "fa-book-open", "Course", "Index"),
+        ("Testimonials", Model.TestimonialCount, "fa-comment-dots", "Testimonial", "Index"),
         ("Site Settings", Model.SiteSettingCount, "fa-cog", "SiteSetting", "Edit"),
-        ("Footer Links", Model.FooterLinkCount, "fa-link", "FooterLinks", "Index"),
-        ("Gallery Images", Model.GalleryImageCount, "fa-photo-video", "GalleryImages", "Index"),
-        ("Section Headings", Model.SectionHeadingCount, "fa-heading", "SectionHeadings", "Index"),
-        ("Subscribers", Model.SubscriberCount, "fa-envelope", "Subscribers", "Index"),
-        ("Users", Model.UserCount, "fa-users", "Users", "Index")
+        ("Footer Links", Model.FooterLinkCount, "fa-link", "FooterLink", "Index"),
+        ("Gallery Images", Model.GalleryImageCount, "fa-photo-video", "GalleryImage", "Index"),
+        ("Section Headings", Model.SectionHeadingCount, "fa-heading", "SectionHeading", "Index"),
+        ("Subscribers", Model.SubscriberCount, "fa-envelope", "Subscriber", "Index"),
+        ("Users", Model.UserCount, "fa-users", "User", "Index")
     };
 }
 

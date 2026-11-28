@@ -60,12 +60,7 @@ public sealed class AboutController : Controller
 
         try
         {
-            var updated = await _aboutSectionService.UpdateAsync(model, cancellationToken);
-            if (!updated)
-            {
-                return NotFound();
-            }
-
+            await _aboutSectionService.EditAsync(model, cancellationToken);
             return RedirectToAction(nameof(Edit));
         }
         catch (Exception ex)
