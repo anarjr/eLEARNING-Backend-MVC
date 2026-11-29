@@ -37,7 +37,7 @@ public sealed class AboutController : Controller
         for (var index = 0; index < model.Features.Count; index++)
         {
             var feature = model.Features[index];
-            if (!feature.Delete && (feature.Id > 0 || !string.IsNullOrWhiteSpace(feature.Text)) && string.IsNullOrWhiteSpace(feature.Text))
+            if (!feature.Delete && feature.Id > 0 && string.IsNullOrWhiteSpace(feature.Text))
             {
                 ModelState.AddModelError($"Features[{index}].Text", "Feature text is required unless the feature is removed.");
             }
