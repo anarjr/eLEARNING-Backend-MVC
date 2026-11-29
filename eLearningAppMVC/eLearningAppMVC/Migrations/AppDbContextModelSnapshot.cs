@@ -166,13 +166,14 @@ namespace eLearningAppMVC.Migrations
                     b.Property<int>("AboutSectionId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
                     b.Property<string>("Text")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -185,6 +186,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 1,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 1,
                             Text = "Skilled Instructors"
                         },
@@ -192,6 +194,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 2,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 2,
                             Text = "Online Classes"
                         },
@@ -199,6 +202,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 3,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 3,
                             Text = "International Certificate"
                         },
@@ -206,6 +210,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 4,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 4,
                             Text = "Skilled Instructors"
                         },
@@ -213,6 +218,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 5,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 5,
                             Text = "Online Classes"
                         },
@@ -220,6 +226,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 6,
                             AboutSectionId = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Order = 6,
                             Text = "International Certificate"
                         });
@@ -234,39 +241,28 @@ namespace eLearningAppMVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ButtonLink")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ButtonText")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Paragraph1")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Paragraph2")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SectionTitle")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -278,6 +274,7 @@ namespace eLearningAppMVC.Migrations
                             Id = 1,
                             ButtonLink = "#",
                             ButtonText = "Read More",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/about.jpg",
                             Paragraph1 = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit.",
                             Paragraph2 = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet",
@@ -306,9 +303,7 @@ namespace eLearningAppMVC.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -364,15 +359,14 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -385,6 +379,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/cat-1.jpg",
                             Name = "Web Design",
                             Order = 1
@@ -392,6 +387,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/cat-2.jpg",
                             Name = "Graphic Design",
                             Order = 2
@@ -399,6 +395,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/cat-3.jpg",
                             Name = "Video Editing",
                             Order = 3
@@ -406,6 +403,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/cat-4.jpg",
                             Name = "Online Marketing",
                             Order = 4
@@ -423,7 +421,7 @@ namespace eLearningAppMVC.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("CreatedAt")
+                    b.Property<DateTime>("CreateDate")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("DurationHours")
@@ -431,9 +429,7 @@ namespace eLearningAppMVC.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("InstructorId")
                         .HasColumnType("int");
@@ -452,9 +448,7 @@ namespace eLearningAppMVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -469,7 +463,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 1,
                             CategoryId = 1,
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             DurationHours = 1.49m,
                             ImageUrl = "img/course-1.jpg",
                             InstructorId = 1,
@@ -483,7 +477,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 2,
                             CategoryId = 2,
-                            CreatedAt = new DateTime(2024, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreateDate = new DateTime(2024, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc),
                             DurationHours = 1.49m,
                             ImageUrl = "img/course-2.jpg",
                             InstructorId = 2,
@@ -497,7 +491,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 3,
                             CategoryId = 3,
-                            CreatedAt = new DateTime(2024, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreateDate = new DateTime(2024, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc),
                             DurationHours = 1.49m,
                             ImageUrl = "img/course-3.jpg",
                             InstructorId = 3,
@@ -517,6 +511,9 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Group")
                         .HasColumnType("int");
 
@@ -524,14 +521,10 @@ namespace eLearningAppMVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Url")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -541,6 +534,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 0,
                             Order = 1,
                             Title = "About Us",
@@ -549,6 +543,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 0,
                             Order = 2,
                             Title = "Contact Us",
@@ -557,6 +552,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 0,
                             Order = 3,
                             Title = "Privacy Policy",
@@ -565,6 +561,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 0,
                             Order = 4,
                             Title = "Terms & Condition",
@@ -573,6 +570,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 5,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 0,
                             Order = 5,
                             Title = "FAQs & Help",
@@ -581,6 +579,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 6,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 1,
                             Order = 1,
                             Title = "Home",
@@ -589,6 +588,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 7,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 1,
                             Order = 2,
                             Title = "Cookies",
@@ -597,6 +597,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 8,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 1,
                             Order = 3,
                             Title = "Help",
@@ -605,6 +606,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 9,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Group = 1,
                             Order = 4,
                             Title = "FQAs",
@@ -620,10 +622,11 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -636,36 +639,42 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-1.jpg",
                             Order = 1
                         },
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-2.jpg",
                             Order = 2
                         },
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-3.jpg",
                             Order = 3
                         },
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-2.jpg",
                             Order = 4
                         },
                         new
                         {
                             Id = 5,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-3.jpg",
                             Order = 5
                         },
                         new
                         {
                             Id = 6,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/course-1.jpg",
                             Order = 6
                         });
@@ -679,48 +688,35 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
                     b.Property<string>("PrimaryButtonLink")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PrimaryButtonText")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SecondaryButtonLink")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SecondaryButtonText")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SubTitle")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -730,6 +726,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea sanctus eirmod elitr.",
                             ImageUrl = "img/carousel-1.jpg",
                             Order = 1,
@@ -743,6 +740,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea sanctus eirmod elitr.",
                             ImageUrl = "img/carousel-2.jpg",
                             Order = 2,
@@ -763,32 +761,26 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Designation")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FacebookUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("InstagramUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TwitterUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -798,6 +790,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Designation = "Designation",
                             FacebookUrl = "#",
                             FullName = "Instructor Name",
@@ -808,6 +801,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Designation = "Designation",
                             FacebookUrl = "#",
                             FullName = "Instructor Name",
@@ -818,6 +812,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Designation = "Designation",
                             FacebookUrl = "#",
                             FullName = "Instructor Name",
@@ -828,6 +823,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Designation = "Designation",
                             FacebookUrl = "#",
                             FullName = "Instructor Name",
@@ -845,18 +841,17 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Section")
                         .HasColumnType("int");
 
                     b.Property<string>("SmallTitle")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -866,6 +861,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Section = 0,
                             SmallTitle = "Categories",
                             Title = "Courses Categories"
@@ -873,6 +869,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Section = 1,
                             SmallTitle = "Courses",
                             Title = "Popular Courses"
@@ -880,6 +877,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Section = 2,
                             SmallTitle = "Instructors",
                             Title = "Expert Instructors"
@@ -887,6 +885,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Section = 3,
                             SmallTitle = "Testimonial",
                             Title = "Our Students Say!"
@@ -901,23 +900,20 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Icon")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -927,6 +923,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 1,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Diam elitr kasd sed at elitr sed ipsum justo dolor sed clita amet diam",
                             Icon = "fa-graduation-cap",
                             Order = 1,
@@ -935,6 +932,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 2,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Diam elitr kasd sed at elitr sed ipsum justo dolor sed clita amet diam",
                             Icon = "fa-globe",
                             Order = 2,
@@ -943,6 +941,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 3,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Diam elitr kasd sed at elitr sed ipsum justo dolor sed clita amet diam",
                             Icon = "fa-home",
                             Order = 3,
@@ -951,6 +950,7 @@ namespace eLearningAppMVC.Migrations
                         new
                         {
                             Id = 4,
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Diam elitr kasd sed at elitr sed ipsum justo dolor sed clita amet diam",
                             Icon = "fa-book-open",
                             Order = 4,
@@ -967,50 +967,37 @@ namespace eLearningAppMVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CopyrightText")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(254)
-                        .HasColumnType("nvarchar(254)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FacebookUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("LinkedInUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NewsletterText")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SiteName")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TwitterUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("YouTubeUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -1022,6 +1009,7 @@ namespace eLearningAppMVC.Migrations
                             Id = 1,
                             Address = "123 Street, New York, USA",
                             CopyrightText = "Your Site Name",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "info@example.com",
                             FacebookUrl = "#",
                             LinkedInUrl = "#",
@@ -1041,18 +1029,17 @@ namespace eLearningAppMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(254)
-                        .HasColumnType("nvarchar(254)");
-
-                    b.Property<DateTime>("SubscribedAt")
+                    b.Property<DateTime>("CreateDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Email] IS NOT NULL");
 
                     b.ToTable("Subscribers");
                 });
@@ -1066,24 +1053,19 @@ namespace eLearningAppMVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClientName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Message")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Profession")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -1094,6 +1076,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 1,
                             ClientName = "Client Name",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/testimonial-1.jpg",
                             Message = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.",
                             Profession = "Profession"
@@ -1102,6 +1085,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 2,
                             ClientName = "Client Name",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/testimonial-2.jpg",
                             Message = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.",
                             Profession = "Profession"
@@ -1110,6 +1094,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 3,
                             ClientName = "Client Name",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/testimonial-3.jpg",
                             Message = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.",
                             Profession = "Profession"
@@ -1118,6 +1103,7 @@ namespace eLearningAppMVC.Migrations
                         {
                             Id = 4,
                             ClientName = "Client Name",
+                            CreateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImageUrl = "img/testimonial-4.jpg",
                             Message = "Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.",
                             Profession = "Profession"
