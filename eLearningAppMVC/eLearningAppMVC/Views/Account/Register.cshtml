@@ -25,14 +25,20 @@
                             <label asp-for="Email"></label>
                             <span asp-validation-for="Email" class="text-danger"></span>
                         </div>
-                        <div class="form-floating mb-3">
+                        <div class="form-floating mb-3 password-field">
                             <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Password">
                             <label asp-for="Password"></label>
+                            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" data-password-toggle="Password">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
-                        <div class="form-floating mb-4">
+                        <div class="form-floating mb-4 password-field">
                             <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Confirm password">
                             <label asp-for="ConfirmPassword"></label>
+                            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" data-password-toggle="ConfirmPassword">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
                             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                         </div>
                         <button type="submit" class="btn btn-primary w-100 py-3">Register</button>

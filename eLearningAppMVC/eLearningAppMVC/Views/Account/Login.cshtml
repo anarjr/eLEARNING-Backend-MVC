@@ -21,9 +21,12 @@
                             <label asp-for="Email"></label>
                             <span asp-validation-for="Email" class="text-danger"></span>
                         </div>
-                        <div class="form-floating mb-3">
+                        <div class="form-floating mb-3 password-field">
                             <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Password">
                             <label asp-for="Password"></label>
+                            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" data-password-toggle="Password">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
                         <div class="form-check mb-4">

@@ -9,8 +9,23 @@
         }, 1);
     };
     spinner();
-    
-    
+
+    document.querySelectorAll("[data-password-toggle]").forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+            const input = document.getElementById(toggle.dataset.passwordToggle);
+            if (!input) {
+                return;
+            }
+
+            const isVisible = input.type === "text";
+            input.type = isVisible ? "password" : "text";
+            toggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+            toggle.setAttribute("aria-pressed", String(!isVisible));
+            toggle.querySelector("i").classList.toggle("fa-eye", isVisible);
+            toggle.querySelector("i").classList.toggle("fa-eye-slash", !isVisible);
+        });
+    });
+
     new WOW().init();
 
 
