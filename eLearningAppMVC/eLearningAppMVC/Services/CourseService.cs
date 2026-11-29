@@ -9,26 +9,17 @@ using eLearningAppMVC.ViewModels.Admin.Course;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements course persistence and uploaded image lifecycle operations.</summary>
 public sealed class CourseService : ICourseService
 {
     private readonly AppDbContext _dbContext;
     private readonly IImageUploadService _imageUploadService;
 
-    /// <summary>Initializes the course service.</summary>
-    /// <param name="dbContext">The application database context.</param>
-    /// <param name="imageUploadService">The image upload service.</param>
     public CourseService(AppDbContext dbContext, IImageUploadService imageUploadService)
     {
         _dbContext = dbContext;
         _imageUploadService = imageUploadService;
     }
 
-    /// <summary>Gets one page of courses with their category and instructor.</summary>
-    /// <param name="pageNumber">The one-based page number.</param>
-    /// <param name="pageSize">The maximum number of items on the page.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The requested course page.</returns>
     public Task<PagedResult<Course>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _dbContext.Courses.AsNoTracking()
@@ -39,13 +30,6 @@ public sealed class CourseService : ICourseService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
-    /// <summary>Gets one page from the public course catalog with optional category and title filters.</summary>
-    /// <param name="pageNumber">The one-based page number.</param>
-    /// <param name="pageSize">The maximum number of items on the page.</param>
-    /// <param name="categoryId">An optional category filter.</param>
-    /// <param name="searchTerm">An optional course title search term.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The filtered course page.</returns>
     public Task<PagedResult<Course>> GetCatalogPageAsync(int pageNumber, int pageSize, int? categoryId, string? searchTerm, CancellationToken cancellationToken = default)
     {
         var query = _dbContext.Courses.AsNoTracking()
@@ -67,10 +51,6 @@ public sealed class CourseService : ICourseService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
-    /// <summary>Gets a course with its category and instructor.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The course, or null if it does not exist.</returns>
     public Task<Course?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Courses.AsNoTracking()
@@ -79,9 +59,6 @@ public sealed class CourseService : ICourseService
             .SingleOrDefaultAsync(course => course.Id == id, cancellationToken);
     }
 
-    /// <summary>Gets categories available for assigning to a course.</summary>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The available categories.</returns>
     public async Task<IReadOnlyList<Category>> GetCategoriesAsync(CancellationToken cancellationToken = default)
     {
         return await _dbContext.Categories.AsNoTracking()
@@ -90,9 +67,6 @@ public sealed class CourseService : ICourseService
             .ToListAsync(cancellationToken);
     }
 
-    /// <summary>Gets instructors available for assigning to a course.</summary>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The available instructors.</returns>
     public async Task<IReadOnlyList<Instructor>> GetInstructorsAsync(CancellationToken cancellationToken = default)
     {
         return await _dbContext.Instructors.AsNoTracking()
@@ -101,10 +75,6 @@ public sealed class CourseService : ICourseService
             .ToListAsync(cancellationToken);
     }
 
-    /// <summary>Creates a course and stores its required image.</summary>
-    /// <param name="course">The course data.</param>
-    /// <param name="image">The required course image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
     public async Task CreateAsync(Course course, IFormFile image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(course);
@@ -128,11 +98,6 @@ public sealed class CourseService : ICourseService
         }
     }
 
-    /// <summary>Updates a course and optionally replaces its image.</summary>
-    /// <param name="course">The updated course data.</param>
-    /// <param name="image">An optional replacement image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the course was found and updated.</returns>
     public async Task<bool> UpdateAsync(Course course, IFormFile? image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(course);
@@ -181,10 +146,6 @@ public sealed class CourseService : ICourseService
         return true;
     }
 
-    /// <summary>Deletes a course and its uploaded image.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the course was found and deleted.</returns>
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var course = await _dbContext.Courses.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

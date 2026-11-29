@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace eLearningAppMVC.Areas.Admin.Controllers;
 
-/// <summary>Manages courses in the administrator area.</summary>
 [Area("Admin")]
 [Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class CourseController : Controller
@@ -15,17 +14,11 @@ public sealed class CourseController : Controller
     private const int PageSize = 10;
     private readonly ICourseService _courseService;
 
-    /// <summary>Initializes the controller with the course service.</summary>
-    /// <param name="courseService">The service used to manage courses.</param>
     public CourseController(ICourseService courseService)
     {
         _courseService = courseService;
     }
 
-    /// <summary>Displays a paged list of courses.</summary>
-    /// <param name="page">The one-based page number.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The course list page.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
@@ -38,10 +31,6 @@ public sealed class CourseController : Controller
         return View(await _courseService.GetPageAsync(page, PageSize, cancellationToken));
     }
 
-    /// <summary>Displays course details.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The course details page or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Detail(int? id, CancellationToken cancellationToken)
@@ -51,9 +40,6 @@ public sealed class CourseController : Controller
         return course is null ? NotFound() : View(course);
     }
 
-    /// <summary>Displays the course creation form.</summary>
-    /// <param name="cancellationToken">A token that can cancel lookup queries.</param>
-    /// <returns>The course creation form populated with available categories and instructors.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
@@ -62,10 +48,6 @@ public sealed class CourseController : Controller
         return View(new CourseFormVM());
     }
 
-    /// <summary>Validates and creates a course with its required image.</summary>
-    /// <param name="model">The submitted course values.</param>
-    /// <param name="cancellationToken">A token that can cancel database and file operations.</param>
-    /// <returns>The course list or the form with validation errors.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
@@ -96,10 +78,6 @@ public sealed class CourseController : Controller
         }
     }
 
-    /// <summary>Displays the course edit form.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel database and lookup queries.</param>
-    /// <returns>The edit form or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken)
@@ -115,11 +93,6 @@ public sealed class CourseController : Controller
         return View(ToViewModel(course));
     }
 
-    /// <summary>Validates and updates course information and an optional image.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="model">The submitted course values.</param>
-    /// <param name="cancellationToken">A token that can cancel database and file operations.</param>
-    /// <returns>The course list, the form with errors, or a not-found response.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
@@ -151,10 +124,6 @@ public sealed class CourseController : Controller
         }
     }
 
-    /// <summary>Displays the course deletion confirmation.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The confirmation page or a not-found response.</returns>
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Delete(int? id, CancellationToken cancellationToken)
@@ -164,10 +133,6 @@ public sealed class CourseController : Controller
         return course is null ? NotFound() : View(course);
     }
 
-    /// <summary>Deletes a confirmed course.</summary>
-    /// <param name="id">The course identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database operation.</param>
-    /// <returns>The course list or a not-found response.</returns>
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]

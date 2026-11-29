@@ -9,40 +9,23 @@ using eLearningAppMVC.ViewModels.Admin.GalleryImage;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements gallery image persistence and uploaded file lifecycle operations.</summary>
 public sealed class GalleryImageService : IGalleryImageService
 {
     private readonly AppDbContext _dbContext;
     private readonly IImageUploadService _imageUploadService;
-    /// <summary>Initializes the service with database and file storage dependencies.</summary>
-    /// <param name="dbContext">The application database context.</param>
-    /// <param name="imageUploadService">The image upload service.</param>
     public GalleryImageService(AppDbContext dbContext, IImageUploadService imageUploadService)
     {
         _dbContext = dbContext;
         _imageUploadService = imageUploadService;
     }
 
-    /// <summary>Gets one page of gallery images.</summary>
-    /// <param name="pageNumber">The one-based page number.</param>
-    /// <param name="pageSize">The maximum number of items on the page.</param>
-    /// <param name="cancellationToken">A token that can cancel the query.</param>
-    /// <returns>The requested gallery image page.</returns>
     public Task<PagedResult<GalleryImage>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default) =>
         _dbContext.GalleryImages.AsNoTracking().OrderBy(image => image.Order).ThenBy(image => image.Id)
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
 
-    /// <summary>Gets a gallery image by identifier.</summary>
-    /// <param name="id">The image identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the query.</param>
-    /// <returns>The image record, or null if it does not exist.</returns>
     public Task<GalleryImage?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
         _dbContext.GalleryImages.AsNoTracking().SingleOrDefaultAsync(image => image.Id == id, cancellationToken);
 
-    /// <summary>Creates a gallery image with its uploaded file.</summary>
-    /// <param name="image">The gallery image data.</param>
-    /// <param name="file">The required uploaded image file.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
     public async Task CreateAsync(GalleryImage image, IFormFile file, CancellationToken cancellationToken = default)
     {
         var imageUrl = await _imageUploadService.SaveAsync(file, cancellationToken);
@@ -60,11 +43,6 @@ public sealed class GalleryImageService : IGalleryImageService
         }
     }
 
-    /// <summary>Updates a gallery image and optionally replaces its file.</summary>
-    /// <param name="image">The updated gallery image data.</param>
-    /// <param name="file">An optional replacement file.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the image record was found and updated.</returns>
     public async Task<bool> UpdateAsync(GalleryImage image, IFormFile? file, CancellationToken cancellationToken = default)
     {
         var existing = await _dbContext.GalleryImages.SingleOrDefaultAsync(item => item.Id == image.Id, cancellationToken);
@@ -87,10 +65,6 @@ public sealed class GalleryImageService : IGalleryImageService
         return true;
     }
 
-    /// <summary>Deletes a gallery image and its uploaded file.</summary>
-    /// <param name="id">The image identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the image record was found and deleted.</returns>
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var image = await _dbContext.GalleryImages.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

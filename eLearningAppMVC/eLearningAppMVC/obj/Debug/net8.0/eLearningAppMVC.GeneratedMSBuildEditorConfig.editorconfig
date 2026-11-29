@@ -27,188 +27,168 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQWJvdXRcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Categories/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xDcmVhdGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Category/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Categories/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xEZWxldGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Category/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Categories/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xEZXRhaWxzLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Category/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcRGV0YWlsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Categories/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xFZGl0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Category/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Categories/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xJbmRleC5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Category/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xDcmVhdGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Course/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xEZWxldGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Course/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xEZXRhaWxzLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Course/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlXERldGFpbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xFZGl0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Course/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xJbmRleC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Courses/_Form.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlc1xfRm9ybS5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Course/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291cnNlXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Dashboard/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcQ3JlYXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLink/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcRGVsZXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLink/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua1xEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcRGV0YWlscy5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLink/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua1xEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcRWRpdC5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLink/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua1xFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcSW5kZXguY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLink/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/FooterLinks/_Form.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRm9vdGVyTGlua3NcX0Zvcm0uY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImage/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImages/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlc1xDcmVhdGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImage/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImages/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlc1xEZWxldGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImage/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlXERldGFpbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImages/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlc1xEZXRhaWxzLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImage/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImages/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlc1xFZGl0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImage/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/GalleryImages/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2FsbGVyeUltYWdlc1xJbmRleC5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlide/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlides/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlc1xDcmVhdGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlide/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlides/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlc1xEZWxldGUuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlide/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlXERldGFpbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlides/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlc1xEZXRhaWxzLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlide/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlides/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlc1xFZGl0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlide/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/HeroSlides/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSGVyb1NsaWRlc1xJbmRleC5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructor/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvclxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcQ3JlYXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructor/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvclxEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcRGVsZXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructor/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvclxEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcRGV0YWlscy5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructor/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvclxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcRWRpdC5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructor/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcSW5kZXguY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeading/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Instructors/_Form.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5zdHJ1Y3RvcnNcX0Zvcm0uY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeading/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXENyZWF0ZS5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeading/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdcRGV0YWlsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXERlbGV0ZS5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeading/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXERldGFpbHMuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeading/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXEVkaXQuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Service/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZVxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXEluZGV4LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Service/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZVxEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/SectionHeadings/_Form.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VjdGlvbkhlYWRpbmdzXF9Gb3JtLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Service/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZVxEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcQ3JlYXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Service/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZVxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcRGVsZXRlLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcRGV0YWlscy5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcRWRpdC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcSW5kZXguY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Services/_Form.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZXNcX0Zvcm0uY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Service/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2VydmljZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Shared/_AdminLayout.cshtml]
@@ -219,48 +199,48 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2l0ZVNldHRpbmdcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscribers/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlcnNcRGVsZXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscriber/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlclxEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscribers/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlcnNcRGV0YWlscy5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscriber/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlclxEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscribers/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlcnNcSW5kZXguY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Subscriber/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3Vic2NyaWJlclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonials/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxzXENyZWF0ZS5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonial/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonials/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxzXERlbGV0ZS5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonial/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonials/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxzXERldGFpbHMuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonial/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxcRGV0YWlsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonials/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxzXEVkaXQuY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonial/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonials/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxzXEluZGV4LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Testimonial/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVGVzdGltb25pYWxcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Users/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlcnNcRGVsZXRlLmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/User/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Users/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlcnNcRGV0YWlscy5jc2h0bWw=
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/User/Detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/Users/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlcnNcSW5kZXguY3NodG1s
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/User/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/_ViewImports.cshtml]
@@ -269,6 +249,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Areas/Admin/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Account/Login.cshtml]
@@ -291,16 +275,48 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Home/NotFound.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxOb3RGb3VuZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/SiteChrome/Default.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcU2l0ZUNocm9tZVxEZWZhdWx0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/About/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQWJvdXRcRGVmYXVsdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/SiteNavbar/Default.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcU2l0ZU5hdmJhclxEZWZhdWx0LmNzaHRtbA==
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Category/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQ2F0ZWdvcnlcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Course/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQ291cnNlXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Footer/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcRm9vdGVyXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Header/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcSGVhZGVyXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Instructor/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcSW5zdHJ1Y3RvclxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Service/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcU2VydmljZVxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Slider/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcU2xpZGVyXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Components/Testimonial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcVGVzdGltb25pYWxcRGVmYXVsdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Admin/Desktop/eLEARNİNG-MVC/eLearningAppMVC/eLearningAppMVC/Views/Shared/Error.cshtml]

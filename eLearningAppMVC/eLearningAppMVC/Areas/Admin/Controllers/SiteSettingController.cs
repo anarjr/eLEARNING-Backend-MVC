@@ -5,23 +5,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace eLearningAppMVC.Areas.Admin.Controllers;
 
-/// <summary>Edits the single site's branding and footer settings.</summary>
 [Area("Admin")]
 [Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class SiteSettingController : Controller
 {
     private readonly ISiteSettingService _service;
-    /// <summary>Initializes the controller.</summary>
-    /// <param name="service">The site settings service.</param>
     public SiteSettingController(ISiteSettingService service) => _service = service;
 
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
     public IActionResult Index() => RedirectToAction(nameof(Edit));
 
-    /// <summary>Displays the current site settings.</summary>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The edit page or not found if settings have not been seeded.</returns>
     [HttpGet]
     [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Edit(CancellationToken cancellationToken)
@@ -30,10 +24,6 @@ public sealed class SiteSettingController : Controller
         return settings is null ? NotFound() : View(ToViewModel(settings));
     }
 
-    /// <summary>Updates the site settings.</summary>
-    /// <param name="model">The submitted site settings.</param>
-    /// <param name="cancellationToken">A token that can cancel the save.</param>
-    /// <returns>The edit form with errors or a redirect after saving.</returns>
     [HttpPost, ValidateAntiForgeryToken]
     [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> Edit(SiteSettingEditVM model, CancellationToken cancellationToken)

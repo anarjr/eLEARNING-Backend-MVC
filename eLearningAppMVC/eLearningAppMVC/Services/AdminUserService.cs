@@ -9,17 +9,13 @@ using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements administrative user lookup and deletion.</summary>
 public sealed class AdminUserService : IAdminUserService
 {
     private static readonly string AdminRole = Roles.Admin.ToString();
     private readonly UserManager<AppUser> _userManager;
 
-    /// <summary>Initializes the administrative user service.</summary>
-    /// <param name="userManager">The ASP.NET Core Identity user manager.</param>
     public AdminUserService(UserManager<AppUser> userManager) => _userManager = userManager;
 
-    /// <inheritdoc />
     public Task<PagedResult<UserVM>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _userManager.Users.AsNoTracking()
@@ -52,7 +48,6 @@ public sealed class AdminUserService : IAdminUserService
             .ToListAsync(cancellationToken);
     }
 
-    /// <inheritdoc />
     public async Task<UserDetailVM?> GetDetailsAsync(string id, CancellationToken cancellationToken = default)
     {
         var user = await _userManager.Users.AsNoTracking()
@@ -74,7 +69,6 @@ public sealed class AdminUserService : IAdminUserService
         };
     }
 
-    /// <inheritdoc />
     public async Task<AdminUserDeleteResult> DeleteAsync(string id, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

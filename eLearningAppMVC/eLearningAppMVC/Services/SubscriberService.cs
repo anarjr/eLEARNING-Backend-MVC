@@ -7,16 +7,12 @@ using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements administrative newsletter subscriber operations.</summary>
 public sealed class SubscriberService : ISubscriberService
 {
     private readonly AppDbContext _dbContext;
 
-    /// <summary>Initializes the subscriber service.</summary>
-    /// <param name="dbContext">The application database context.</param>
     public SubscriberService(AppDbContext dbContext) => _dbContext = dbContext;
 
-    /// <inheritdoc />
     public Task<PagedResult<Subscriber>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _dbContext.Subscribers.AsNoTracking()
@@ -33,14 +29,12 @@ public sealed class SubscriberService : ISubscriberService
             .ToListAsync(cancellationToken);
     }
 
-    /// <inheritdoc />
     public Task<Subscriber?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Subscribers.AsNoTracking()
             .SingleOrDefaultAsync(subscriber => subscriber.Id == id, cancellationToken);
     }
 
-    /// <inheritdoc />
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var subscriber = await _dbContext.Subscribers
@@ -63,7 +57,6 @@ public sealed class SubscriberService : ISubscriberService
         }
     }
 
-    /// <inheritdoc />
     public async Task<bool> SubscribeAsync(string email, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(email);

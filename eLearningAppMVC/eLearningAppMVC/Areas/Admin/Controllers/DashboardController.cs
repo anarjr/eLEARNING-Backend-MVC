@@ -6,23 +6,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace eLearningAppMVC.Areas.Admin.Controllers;
 
-/// <summary>Displays administrative dashboard totals.</summary>
 [Area("Admin")]
 [Authorize(Roles = "Admin,SuperAdmin")]
 public sealed class DashboardController : Controller
 {
     private readonly AppDbContext _dbContext;
 
-    /// <summary>Initializes the dashboard controller.</summary>
-    /// <param name="dbContext">The application database context.</param>
     public DashboardController(AppDbContext dbContext)
     {
         _dbContext = dbContext;
     }
 
-    /// <summary>Loads the current total for every managed entity type.</summary>
-    /// <param name="cancellationToken">A token that can cancel the database queries.</param>
-    /// <returns>The administrator dashboard.</returns>
     [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {

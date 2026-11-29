@@ -9,26 +9,17 @@ using eLearningAppMVC.ViewModels.Admin.Instructor;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements instructor persistence and uploaded image lifecycle operations.</summary>
 public sealed class InstructorService : IInstructorService
 {
     private readonly AppDbContext _dbContext;
     private readonly IImageUploadService _imageUploadService;
 
-    /// <summary>Initializes the instructor service.</summary>
-    /// <param name="dbContext">The application database context.</param>
-    /// <param name="imageUploadService">The image upload service.</param>
     public InstructorService(AppDbContext dbContext, IImageUploadService imageUploadService)
     {
         _dbContext = dbContext;
         _imageUploadService = imageUploadService;
     }
 
-    /// <summary>Gets one page of instructors.</summary>
-    /// <param name="pageNumber">The one-based page number.</param>
-    /// <param name="pageSize">The maximum number of items on the page.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The requested instructor page.</returns>
     public Task<PagedResult<Instructor>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _dbContext.Instructors.AsNoTracking()
@@ -37,28 +28,16 @@ public sealed class InstructorService : IInstructorService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
-    /// <summary>Gets an instructor by identifier.</summary>
-    /// <param name="id">The instructor identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The instructor, or null if it does not exist.</returns>
     public Task<Instructor?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Instructors.AsNoTracking().SingleOrDefaultAsync(instructor => instructor.Id == id, cancellationToken);
     }
 
-    /// <summary>Gets the number of courses assigned to an instructor.</summary>
-    /// <param name="id">The instructor identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The assigned course count.</returns>
     public Task<int> GetCourseCountAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Courses.CountAsync(course => course.InstructorId == id, cancellationToken);
     }
 
-    /// <summary>Creates an instructor and stores their required image.</summary>
-    /// <param name="instructor">The instructor data.</param>
-    /// <param name="image">The required instructor image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
     public async Task CreateAsync(Instructor instructor, IFormFile image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(instructor);
@@ -82,11 +61,6 @@ public sealed class InstructorService : IInstructorService
         }
     }
 
-    /// <summary>Updates an instructor and optionally replaces their image.</summary>
-    /// <param name="instructor">The updated instructor data.</param>
-    /// <param name="image">An optional replacement image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the instructor was found and updated.</returns>
     public async Task<bool> UpdateAsync(Instructor instructor, IFormFile? image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(instructor);
@@ -132,10 +106,6 @@ public sealed class InstructorService : IInstructorService
         return true;
     }
 
-    /// <summary>Deletes an instructor with no assigned courses and their uploaded image.</summary>
-    /// <param name="id">The instructor identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the instructor was deleted; false if missing or still in use.</returns>
     private async Task<bool> DeleteEntityAsync(int id, CancellationToken cancellationToken)
     {
         var instructor = await _dbContext.Instructors.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);

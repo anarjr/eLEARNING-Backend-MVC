@@ -6,24 +6,17 @@ using eLearningAppMVC.Services.Interfaces;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements editing for the about section and its feature list.</summary>
 public sealed class AboutSectionService : IAboutSectionService
 {
     private readonly AppDbContext _dbContext;
     private readonly IImageUploadService _imageUploadService;
 
-    /// <summary>Initializes the service with database and image storage dependencies.</summary>
-    /// <param name="dbContext">The application database context.</param>
-    /// <param name="imageUploadService">The image storage service.</param>
     public AboutSectionService(AppDbContext dbContext, IImageUploadService imageUploadService)
     {
         _dbContext = dbContext;
         _imageUploadService = imageUploadService;
     }
 
-    /// <summary>Gets the single about section and its features.</summary>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The about section and its features, or null when it has not been seeded.</returns>
     public Task<AboutSection?> GetAsync(CancellationToken cancellationToken = default)
     {
         return _dbContext.AboutSections
@@ -33,10 +26,6 @@ public sealed class AboutSectionService : IAboutSectionService
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    /// <summary>Updates the about section, its feature items, and an optional image.</summary>
-    /// <param name="model">The submitted about section values.</param>
-    /// <param name="cancellationToken">A token that can cancel the update.</param>
-    /// <returns>Whether the about section and submitted feature identifiers are valid.</returns>
     public async Task<bool> UpdateAsync(AboutEditVM model, CancellationToken cancellationToken = default)
     {
         var section = await _dbContext.AboutSections

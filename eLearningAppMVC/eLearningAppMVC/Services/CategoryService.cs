@@ -9,26 +9,17 @@ using eLearningAppMVC.ViewModels.Admin.Category;
 
 namespace eLearningAppMVC.Services;
 
-/// <summary>Implements category persistence and uploaded image lifecycle operations.</summary>
 public sealed class CategoryService : ICategoryService
 {
     private readonly AppDbContext _dbContext;
     private readonly IImageUploadService _imageUploadService;
 
-    /// <summary>Initializes the category service.</summary>
-    /// <param name="dbContext">The application database context.</param>
-    /// <param name="imageUploadService">The image upload service.</param>
     public CategoryService(AppDbContext dbContext, IImageUploadService imageUploadService)
     {
         _dbContext = dbContext;
         _imageUploadService = imageUploadService;
     }
 
-    /// <summary>Gets one page of categories in display order.</summary>
-    /// <param name="pageNumber">The one-based page number.</param>
-    /// <param name="pageSize">The maximum number of items on the page.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The requested category page.</returns>
     public Task<PagedResult<Category>> GetPageAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         return _dbContext.Categories.AsNoTracking()
@@ -37,28 +28,16 @@ public sealed class CategoryService : ICategoryService
             .ToPagedResultAsync(pageNumber, pageSize, cancellationToken);
     }
 
-    /// <summary>Gets a category by identifier.</summary>
-    /// <param name="id">The category identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The category, or null if it does not exist.</returns>
     public Task<Category?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Categories.AsNoTracking().SingleOrDefaultAsync(category => category.Id == id, cancellationToken);
     }
 
-    /// <summary>Gets the number of courses assigned to a category.</summary>
-    /// <param name="id">The category identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the database query.</param>
-    /// <returns>The number of assigned courses.</returns>
     public Task<int> GetCourseCountAsync(int id, CancellationToken cancellationToken = default)
     {
         return _dbContext.Courses.CountAsync(course => course.CategoryId == id, cancellationToken);
     }
 
-    /// <summary>Creates a category and stores its uploaded image.</summary>
-    /// <param name="category">The category data.</param>
-    /// <param name="image">The required category image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
     public async Task CreateAsync(Category category, IFormFile image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(category);
@@ -82,11 +61,6 @@ public sealed class CategoryService : ICategoryService
         }
     }
 
-    /// <summary>Updates a category and optionally replaces its image.</summary>
-    /// <param name="category">The updated category data.</param>
-    /// <param name="image">An optional replacement image.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the category was found and updated.</returns>
     public async Task<bool> UpdateAsync(Category category, IFormFile? image, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(category);
@@ -129,10 +103,6 @@ public sealed class CategoryService : ICategoryService
         return true;
     }
 
-    /// <summary>Deletes a category with no assigned courses and its uploaded image.</summary>
-    /// <param name="id">The category identifier.</param>
-    /// <param name="cancellationToken">A token that can cancel the operation.</param>
-    /// <returns>Whether the category was deleted; false if missing or still in use.</returns>
     private async Task<bool> DeleteEntityAsync(int id, CancellationToken cancellationToken)
     {
         var category = await _dbContext.Categories.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
