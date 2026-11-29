@@ -95,6 +95,9 @@ public sealed class AccountController : Controller
         return View(new LoginVM());
     }
 
+    [HttpGet]
+    public IActionResult AccessDenied() => View();
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginVM model, string? returnUrl = null)
